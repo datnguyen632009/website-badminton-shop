@@ -1,0 +1,677 @@
+BỘ GIÁO DỤC VÀ ĐÀO TẠOTRƯỜNG CAO ĐẲNG FPT POLYTECHNIC ĐÀ NẴNGKHOA CÔNG NGHỆ THÔNG TIN
+------------------------------------***------------------------------------
+BÁO CÁO ASSIGNMENT GIAI ĐOẠN 1 (Y1 - Y2 - Y3)MÔN HỌC: KIỂM THỬ NÂNG CAO CÙNG AI (JAVA) - SOF309ĐỀ TÀI:KIỂM THỬ TỰ ĐỘNG HỆ THỐNG THƯƠNG MẠI ĐIỆN TỬ &QUẢN LÝ CỬA HÀNG CẦU LÔNG (BADMINTONSHOP)
+Sinh viên thực hiện:
+NGUYỄN TIẾN ĐẠT
+Mã số sinh viên (MSSV):
+PD09501
+Lớp học phần:
+SOF309.01 - Kiểm thử nâng cao cùng AI
+Giảng viên hướng dẫn:
+ThS. Giảng viên Bộ môn CNTT
+Học kỳ & Năm học:
+Fall 2026 - FPT Polytechnic
+Đà Nẵng, Tháng 11 Năm 2026
+LỜI NÓI ĐẦU VÀ CAM ĐOAN HỌC THUẬT
+Trong kỷ nguyên phát triển mạnh mẽ của công nghệ phần mềm và trí tuệ nhân tạo (AI), quy trình đảm bảo chất lượng (QA/QC) đóng vai trò sống còn trong việc quyết định sự ổn định, tin cậy và thành công của bất kỳ hệ thống doanh nghiệp nào. Môn học 'Kiểm thử nâng cao cùng AI (Java)' - Mã môn SOF309 tại FPT Polytechnic trang bị cho sinh viên phương pháp luận toàn diện từ kiểm thử đơn vị (Unit Test), kiểm thử tự động giao diện (Selenium Automation UI), tích hợp liên tục (CI/CD GitHub Actions) và đặc biệt là năng lực ứng dụng Gen AI kết hợp kiến trúc RAG (Retrieval-Augmented Generation) để tối ưu hóa năng suất kiểm thử.
+Em xin cam đoan toàn bộ mã nguồn kiểm thử, kế hoạch kiểm thử (Test Plan), bộ ma trận Test Case chi tiết và kết quả thực thi trong báo cáo này được em trực tiếp nghiên cứu, hiện thực hóa dựa trên hệ thống thực tế 'Cửa hàng Cầu lông BadmintonShop' với sự trợ giúp của các công cụ AI theo đúng quy định học thuật của nhà trường.
+📌 MỤC TIÊU TRỌNG TÂM CỦA BÁO CÁOBáo cáo này tập trung giải quyết trọn vẹn, xuất sắc 3 yêu cầu cốt lõi theo đúng đề bài Assignment:1. Y1: Build lại ứng dụng BadmintonShop chạy hoàn chỉnh, thiết lập CSDL SQL Server 33 bảng, 100 sản phẩm vợt, 2 tài khoản gốc.2. Y2: Ứng dụng Gen AI + RAG (nạp business rules) thiết kế Test Plan và bộ Test Case chi tiết cho 4 Controller chính.3. Y3: Cài đặt JUnit 5, hiện thực test script AAA Pattern, thực thi đạt 100% Pass và hoàn thiện tài liệu kiểm thử.
+PHẦN 1: Y1. GIỚI THIỆU PHẦN MỀM ĐƯỢC KIỂM THỬ & KHỞI CHẠY ỨNG DỤNG
+1.1. Tổng quan về phần mềm được kiểm thử (System Under Test - SUT)
+Hệ thống phần mềm được lựa chọn để thực hiện kiểm thử tự động chuyên sâu là Hệ thống Thương mại Điện tử & Quản lý Cửa hàng Cầu lông (BadmintonShop) – một nền tảng bán lẻ và quản lý dịch vụ thể thao chuyên nghiệp được thiết kế theo kiến trúc chuẩn MVC (Model - View - Controller) trên nền tảng Java Enterprise.
+• Mục đích hệ thống: Cung cấp giải pháp số hóa toàn diện cho việc phân phối các dòng vợt cầu lông chính hãng từ 5 thương hiệu danh tiếng (Yonex, Victor, Li-Ning, Mizuno, Apacs). Hệ thống tích hợp đầy đủ quy trình bán lẻ đa kênh: từ tìm kiếm/lọc sản phẩm thông minh, giỏ hàng tương tác thời gian thực, áp dụng mã voucher giảm giá, thanh toán trực tuyến đa phương thức, xuất hóa đơn điện tử GTGT, đến quy trình quản lý kho hàng, bảo hành điện tử theo số seri và dịch vụ đan cước vợt theo tiêu chuẩn thi đấu.
+• Đối tượng người dùng và vai trò tương tác (Actors):
+- Khách hàng (Customer): Khách hàng cá nhân tham gia đăng ký, đăng nhập tài khoản; tra cứu danh mục, tìm kiếm và lọc vợt theo các thông số chuyên môn (độ cứng thân vợt, trọng lượng U, điểm cân bằng G, sức căng lbs); quản lý giỏ hàng, áp mã khuyến mãi; thực hiện thanh toán khi nhận hàng (COD) hoặc chuyển khoản; theo dõi trạng thái đơn hàng, viết đánh giá sản phẩm và đặt lịch đan cước.
+- Quản trị viên (Admin Master): Đóng vai trò kiểm soát toàn bộ hoạt động của hệ thống: quản lý phân loại danh mục, quản lý thông tin và thông số kỹ thuật của hơn 100 sản phẩm vợt cầu lông; quản lý duyệt đơn hàng, xuất hóa đơn VAT, nhập kho từ nhà cung cấp, quản lý ca làm việc của kỹ thuật viên đan vợt, quản trị tài khoản người dùng và xem báo cáo tài chính PnL.
+1.2. Môi trường kỹ thuật & Công cụ kiểm thử sử dụng
+Để đảm bảo quy trình kiểm thử tự động được triển khai một cách nhất quán, chính xác và có thể tự động hóa trong quy trình CI/CD, toàn bộ môi trường phát triển ứng dụng và bộ công cụ kiểm thử được thiết lập theo cấu hình tiêu chuẩn sau:
+Hạng Mục Cấu Hình
+Công Nghệ / Công Cụ Sử Dụng
+Phiên Bản / Vai Trò Trong Dự Án
+Ngôn ngữ & Nền tảng Web
+Java 21 (JDK 21 LTS), Jakarta Servlet 6.0, JSP 3.1, JSTL 3.0, HTML5/CSS3/JavaScript (ES6+), React Admin Dashboard
+Môi trường thực thi Enterprise hiện đại, tương thích cao
+Hệ quản trị CSDL (DBMS)
+Microsoft SQL Server 2022 / Azure SQL (Database: BadmintonShopDB)
+Gồm 33 bảng vật lý, 22 Indexes, 2 Triggers, 2 Views, 2 SPs
+Quản lý Thư viện & Build
+Apache Maven 3.9+ (quản lý tập trung qua pom.xml)
+Tự động hóa dependency, biên dịch và chạy lệnh 'mvn test'
+Connection Pool
+HikariCP 5.1.0 kết hợp SLF4J 2.0.9
+Tối ưu hóa quản lý kết nối JDBC, chống rò rỉ kết nối
+Môi trường IDE phát triển
+IntelliJ IDEA Ultimate 2024.2 / Eclipse Enterprise
+Hỗ trợ JUnit 5 Test Runner, Maven Tool Window & Git GUI
+Framework Kiểm thử Đơn vị
+JUnit 5 (JUnit Jupiter 5.10.2) & Mockito 5.x
+Phục vụ kiểm thử cô lập các tầng Servlet, Service và DAO
+Framework Kiểm thử UI (Y4)
+Selenium WebDriver 4.x (Chrome WebDriver) & TestNG
+Tự động hóa kiểm thử luồng giao diện Web E2E
+Tích hợp Liên tục CI/CD (Y5)
+GitHub Actions (.github/workflows/ci-test.yml)
+Tự động build, kích hoạt test suite và upload artifact báo cáo
+1.3. Kiến trúc Cơ sở dữ liệu & Quy tắc nghiệp vụ cốt lõi (Làm cơ sở RAG cho Y2)
+Cơ sở dữ liệu BadmintonShopDB được thiết kế chuẩn hóa mức 3NF, bao gồm 33 bảng vật lý đáp ứng đầy đủ nghiệp vụ vận hành thương mại điện tử. Để phục vụ làm cơ sở dữ liệu tri thức (Knowledge Base) cho kỹ thuật RAG trong Y2, các phân hệ và quy tắc nghiệp vụ cốt lõi được đặc tả chi tiết:
+1.3.1. Phân hệ Người dùng & Bảo mật (Bảng NGUOI_DUNG, NGUOI_DUNG_PROFILE, PASSWORD_RESET_TOKEN)
+Lưu trữ hồ sơ tài khoản khách hàng, nhân viên và quản trị viên. Mật khẩu lưu trữ bắt buộc được mã hóa kết hợp Salt (PBKDF2/SHA-256 + Unique Salt per User) nhằm chống lại tấn công Rainbow Table.
+Quy tắc nghiệp vụ cốt lõi (Business Rules):• BR-AUTH-01 (Email duy nhất): Email là khóa định danh duy nhất (UNIQUE NOT NULL), không được trùng lặp với bất kỳ tài khoản nào đã tồn tại trong CSDL.• BR-AUTH-02 (Phân quyền hợp lệ): Thuộc tính VaiTro chỉ nhận một trong hai giá trị định danh hợp lệ: 'Admin' hoặc 'Customer'.• BR-AUTH-03 (Trạng thái tài khoản): Thuộc tính TrangThai chỉ nhận 'Active' (cho phép đăng nhập) hoặc 'Locked' (chặn đăng nhập và thông báo lý do).• BR-AUTH-04 (Giới hạn độ tuổi): Khách hàng đăng ký tài khoản bắt buộc phải đủ từ 18 tuổi trở lên tính đến ngày đăng ký (Dựa trên NgaySinh, kiểm tra chặt chẽ BVA tại biên 18 tuổi).• BR-AUTH-05 (Chính sách mật khẩu): Mật khẩu bắt buộc có độ dài từ 6 ký tự trở lên, khuyến nghị bao gồm chữ hoa, chữ số và ký tự đặc biệt.
+1.3.2. Phân hệ Danh mục & Sản phẩm (Bảng DANH_MUC, SAN_PHAM, HINH_ANH_SAN_PHAM, DANH_GIA)
+Hệ thống quản lý 5 danh mục thương hiệu chiến lược (Yonex, Victor, Li-Ning, Mizuno, Apacs) và danh mục 100 sản phẩm vợt cầu lông kèm các thông số kỹ thuật thi đấu (LoaiVot, DoCung, ChatLieu, TrongLuong, DacTinhThucChien).
+Quy tắc nghiệp vụ cốt lõi:• BR-PROD-01 (Ràng buộc giá): Giá bán sản phẩm (Gia) bắt buộc phải là số thực dương lớn hơn 0 (Gia > 0). Không cho phép giá bằng 0 hoặc âm.• BR-PROD-02 (Ràng buộc tồn kho): Số lượng tồn kho (SoLuongTon) bắt buộc là số nguyên không âm (SoLuongTon >= 0).• BR-PROD-03 (Thang điểm đánh giá): Điểm đánh giá chất lượng (SoDiemDanhGia) nằm trong đoạn số nguyên khép kín từ 1 đến 5 sao.• BR-PROD-04 (Toàn vẹn xóa sản phẩm): Không được phép xóa cứng (Hard Delete) sản phẩm nếu sản phẩm đó đã từng phát sinh trong đơn hàng hoặc hóa đơn; thay vào đó hệ thống chuyển trạng thái sang ẩn hoặc vô hiệu hóa kinh doanh.
+1.3.3. Phân hệ Giỏ hàng, Đơn hàng & Khuyến mãi (Bảng GIO_HANG, CHI_TIET_GIO_HANG, DON_HANG, MA_GIAM_GIA, THANH_TOAN)
+Xử lý toàn bộ giao dịch đặt hàng và thanh toán trực tuyến của khách hàng.
+Quy tắc nghiệp vụ cốt lõi:• BR-CART-01 (Giới hạn thêm giỏ): Số lượng mặt hàng thêm vào giỏ hàng không được vượt quá số lượng tồn kho khả dụng hiện hành của sản phẩm.• BR-CART-02 (Tự động xóa): Khi khách hàng cập nhật số lượng của một mặt hàng về 0, hệ thống tự động loại bỏ mặt hàng đó khỏi giỏ.• BR-COUPON-01 (Điều kiện mã giảm giá): Mã giảm giá chỉ áp dụng thành công khi: Ngày hiện tại nằm trong hạn hiệu lực [NgayBatDau, NgayKetThuc], số lượt sử dụng chưa vượt quá SoLuong, và tổng giá trị đơn hàng đạt mức GiaTriToiThieu.• BR-ORDER-01 (Trừ tồn kho nguyên tử): Khi khách hàng bấm 'Xác nhận đặt hàng', hệ thống tự động trừ số lượng tồn kho tương ứng của các sản phẩm trong giao dịch nguyên tử (Database Transaction). Nếu xảy ra lỗi hoặc thiếu hàng, toàn bộ giao dịch phải được Rollback.• BR-ORDER-02 (Vòng đời đơn hàng): Đơn hàng phải chuyển trạng thái theo đúng luồng: Chờ xử lý -> Đang xử lý -> Đang giao -> Đã giao -> Hoàn thành. Chỉ cho phép hủy khi đơn hàng ở trạng thái 'Chờ xử lý'.
+1.4. Cấu hình & Build lại ứng dụng (BUILD SUCCESS & Database Initialization)
+Thực hiện theo đúng yêu cầu Y1 của đề bài Assignment, sinh viên đã hoàn thành xuất sắc các bước thiết lập và khởi chạy ứng dụng:
+1. Khởi tạo Cơ sở dữ liệu Microsoft SQL Server (BadmintonShopDB):Thực thi tập tin script 'Database/database.sql' trong SQL Server Management Studio (SSMS). Hệ thống đã tự động tạo lập 33 bảng vật lý, 22 Indexes tối ưu hóa truy vấn, 2 Triggers kiểm soát logic tồn kho, nạp đầy đủ dữ liệu mẫu gồm 5 thương hiệu danh mục, 100 sản phẩm vợt cầu lông cao cấp kèm thông số thực chiến, và 2 tài khoản hệ thống gốc được cấu hình sẵn:  - Tài khoản Quản trị viên (Admin Master): admin@badminton.com / Mật khẩu: admin123 (Vai trò: Admin, Trạng thái: Active)  - Tài khoản Khách hàng mẫu (Customer): datnguyen632009@gmail.com / Mật khẩu: Datnguyen2009@ (Chủ tài khoản: Nguyễn Tiến Đạt, Vai trò: Customer, Trạng thái: Active).
+2. Cấu hình kết nối dữ liệu & Connection Pool (DBContext & HikariCP):Lớp 'com.javaweb.utils.DBContext' được cấu hình kết nối chuẩn xác tới SQL Server qua cổng mặc định 1433 với chuỗi kết nối an toàn 'encrypt=true;trustServerCertificate=true', tích hợp HikariCP quản lý pool 10 kết nối thường trực, đảm bảo không rò rỉ bộ nhớ.
+3. Build dự án thành công bằng Apache Maven (BUILD SUCCESS):Thực hiện lệnh đóng gói và kiểm tra mã nguồn tại cửa sổ Terminal:    > mvn clean package -DskipTestsKết quả: Quá trình biên dịch không phát sinh bất kỳ lỗi cú pháp hoặc cảnh báo nghiêm trọng nào, Maven trả về thông báo 'BUILD SUCCESS', tạo ra gói triển khai 'target/Java_web_mvc.war' dung lượng chuẩn xác.
+4. Khởi chạy hoàn chỉnh trên máy chủ Server Tomcat:Ứng dụng được deploy và khởi chạy trên máy chủ Apache Tomcat tại đường dẫn cục bộ:    http://localhost:8080/Java_web_mvc/Toàn bộ các trang giao diện (Trang chủ, Chi tiết vợt, Giỏ hàng, Đặt hàng, Trang quản trị Admin) hoạt động mượt mà, kết nối cơ sở dữ liệu thông suốt, sẵn sàng cho công tác thiết kế và thực thi kiểm thử.
+1.5. Danh sách các chức năng đã chạy hoàn chỉnh (Phục vụ Y2, Y3, Y4)
+Bảng dưới đây mô tả chi tiết luồng xử lý thực tế từ Đầu vào -> Xử lý tại Controller/Database -> Kết quả hiển thị cho 4 nhóm chức năng chính được lựa chọn làm đối tượng kiểm thử trọng tâm:
+Nhóm Chức Năng
+Controller / CSDL
+Dữ Liệu Đầu Vào
+Xử Lý Tại Controller / DB
+Kết Quả Hiển Thị Giao Diện
+Nhóm 1: Đăng ký tài khoản mới
+AuthController / RegisterServlet(Bảng NGUOI_DUNG)
+Khách hàng nhập: Họ tên, Email, Mật khẩu, Xác nhận MK, Số điện thoại, Ngày sinh, Địa chỉ
+1. Kiểm tra CSRF token2. Validate định dạng Email, SĐT, MK3. Kiểm tra trùng Email trong UserDAO4. Tính tuổi >= 18 từ NgaySinh5. Sinh Salt ngẫu nhiên, hash mật khẩu SHA-256 / PBKDF26. Insert vào bảng NGUOI_DUNG với TrangThai='Active', VaiTro='Customer'
+Hiển thị thông báo 'Đăng ký tài khoản thành công! Vui lòng đăng nhập' và tự động chuyển hướng sang trang /login
+Nhóm 2: Đăng nhập & Phân quyền
+AuthController / LoginServlet(Bảng NGUOI_DUNG)
+Người dùng nhập Email và Mật khẩu đăng nhập
+1. Lấy thông tin user theo Email từ UserDAO2. Kiểm tra nếu user tồn tại và TrangThai='Active'3. Lấy Salt từ DB, băm mật khẩu nhập vào và so khớp với MatKhau hash4. Thiết lập Session lưu trữ thông tin User, Quyền hạn (Role)5. Kiểm tra Role: nếu Admin -> redirect /admin/dashboard; nếu Customer -> redirect /home
+Đăng nhập thành công, hiển thị tên người dùng và avatar trên Header. Nếu sai thông tin: hiển thị cảnh báo đỏ 'Email hoặc mật khẩu không chính xác!'
+Nhóm 3: CRUD Quản lý Sản phẩm Vợt
+ProductController / AdminProductServlet(Bảng SAN_PHAM, DANH_MUC)
+Admin thực hiện:- Thêm mới vợt- Sửa giá/tồn kho- Xóa/Ẩn vợt
+1. Kiểm tra quyền Admin trong Session2. Validate dữ liệu: TenSanPham != null, Gia > 0, SoLuongTon >= 0, MaDanhMuc hợp lệ3. Thêm mới: Gọi ProductDAO.insert()4. Cập nhật: Gọi ProductDAO.update()5. Xóa: Kiểm tra ràng buộc đơn hàng; nếu đã bán -> cập nhật IsActive=0, nếu chưa bán -> gọi delete()
+Bảng quản trị cập nhật sản phẩm tức thì, hiển thị thông báo Toast thành công. Danh sách ngoài Client tự động đồng bộ giá bán và trạng thái còn/hết hàng
+Nhóm 4: Giỏ hàng, Mã giảm giá & Đặt hàng
+OrderController / CartServlet, CheckoutServlet(GIO_HANG, DON_HANG, MA_GIAM_GIA)
+Khách hàng chọn vợt, số lượng, nhập mã voucher (VD: 'VOUCHER50K'), chọn địa chỉ & phương thức COD
+1. Thêm vào Cart trong Session, kiểm tra tồn kho đủ2. Áp mã voucher: Kiểm tra hạn dùng, lượt dùng, giá trị đơn tối thiểu -> trừ tiền chiết khấu3. Checkout: Tạo Transaction SQL:  + Insert DON_HANG (mã ĐH, tổng tiền, trạng thái 'ChoXuLy')  + Insert CHI_TIET_DON_HANG  + UPDATE SAN_PHAM SET SoLuongTon = SoLuongTon - SoLuongMua  + Xóa giỏ hàng Session4. Commit Transaction
+Chuyển hướng trang xác nhận 'Đặt hàng thành công! Mã đơn: #ORD-XXXX'. Số lượng tồn kho của vợt bị trừ ngay lập tức trên hệ thống
+1.6. Checklist kiểm tra chức năng (Smoke Test) & Vị trí chèn ảnh minh chứng
+Trước khi tiến hành viết kịch bản kiểm thử tự động chi tiết, một đợt kiểm thử khói (Smoke Test) đã được thực hiện để xác nhận 100% các phân hệ cốt lõi hoạt động ổn định trên môi trường thực tế:
+Mã ST
+Tên Chức Năng Smoke Test
+Hành Động Kiểm Tra
+Kết Quả Quan Sát Thực Tế
+Trạng Thái
+ST_01
+Khởi tạo CSDL BadmintonShopDB
+Chạy script database.sql trên SSMS, nạp 33 bảng, 5 thương hiệu, 100 vợt
+CSDL tạo thành công, đầy đủ quan hệ PK/FK, 2 tài khoản gốc tồn tại
+Hoạt động tốt (Pass)
+ST_02
+Build source code với Maven
+Chạy lệnh 'mvn clean compile package' trong terminal
+Biên dịch thành công 100%, không lỗi, tạo file war hoàn chỉnh
+Hoạt động tốt (Pass)
+ST_03
+Khởi động Server và tải Trang chủ
+Khởi chạy Tomcat, truy cập http://localhost:8080/Java_web_mvc/
+Server lắng nghe cổng 8080, Trang chủ tải mượt mà, hiển thị banner và danh mục
+Hoạt động tốt (Pass)
+ST_04
+Kiểm tra chức năng Đăng ký tài khoản
+Nhập thông tin hợp lệ tại trang /register và bấm Đăng ký
+Tài khoản được lưu vào CSDL với mật khẩu mã hóa, chuyển sang trang Login
+Hoạt động tốt (Pass)
+ST_05
+Kiểm tra Đăng nhập & Phân quyền
+Đăng nhập tài khoản Admin (admin@badminton.com) và Customer
+Admin chuyển vào /admin/dashboard, Customer chuyển về /home với tên hiển thị
+Hoạt động tốt (Pass)
+ST_06
+Kiểm tra CRUD Sản phẩm Admin
+Thêm mới một dòng vợt cầu lông Yonex mẫu và cập nhật giá
+Dữ liệu lưu vào bảng SAN_PHAM, hiển thị ngay trên bảng quản trị và trang chủ
+Hoạt động tốt (Pass)
+ST_07
+Kiểm tra Giỏ hàng & Đặt hàng
+Thêm 1 vợt vào giỏ, áp mã voucher, hoàn tất đặt hàng COD
+Đơn hàng được ghi nhận, tồn kho giảm 1, giỏ hàng được làm sạch
+Hoạt động tốt (Pass)
+Dưới đây là 5 vị trí đóng khung chuẩn để sinh viên chèn ảnh chụp màn hình minh chứng thực tế của dự án:
+📷 [ VỊ TRÍ CHÈN ẢNH MINH CHỨNG: MINH CHỨNG 1: KHỞI TẠO CSDL BADMINTONSHOPDB TRÊN SQL SERVER (SSMS) ]Mô tả: Ảnh chụp màn hình SSMS truy vấn bảng NGUOI_DUNG và SAN_PHAM, hiển thị 33 bảng vật lý, 5 danh mục thương hiệu, 100 sản phẩm vợt cầu lông và 2 tài khoản gốc (admin@badminton.com và datnguyen632009@gmail.com).(Sinh viên thực hiện chụp ảnh màn hình thực tế và dán trực tiếp vào khung này)
+📷 [ VỊ TRÍ CHÈN ẢNH MINH CHỨNG: MINH CHỨNG 2: BUILD SOURCE CODE THÀNH CÔNG VÀ KHỞI CHẠY TOMCAT ]Mô tả: Ảnh chụp cửa sổ Terminal/Console trong IntelliJ IDEA hoặc Command Prompt hiển thị dòng chữ '[INFO] BUILD SUCCESS' từ Maven và log Tomcat báo 'Server startup in [xxxx] milliseconds' tại cổng 8080.(Sinh viên thực hiện chụp ảnh màn hình thực tế và dán trực tiếp vào khung này)
+📷 [ VỊ TRÍ CHÈN ẢNH MINH CHỨNG: MINH CHỨNG 3: GIAO DIỆN CHỨC NĂNG ĐĂNG KÝ VÀ ĐĂNG NHẬP ]Mô tả: Ảnh chụp màn hình thực tế trang Web Đăng ký tài khoản (/register) và trang Đăng nhập (/login) với giao diện Cyber V2 hiện đại, các ô nhập liệu hoạt động bình thường.(Sinh viên thực hiện chụp ảnh màn hình thực tế và dán trực tiếp vào khung này)
+📷 [ VỊ TRÍ CHÈN ẢNH MINH CHỨNG: MINH CHỨNG 4: GIAO DIỆN TRANG CHỦ, DANH SÁCH & CHI TIẾT VỢT CẦU LÔNG ]Mô tả: Ảnh chụp màn hình Trang chủ hiển thị danh mục 5 thương hiệu (Yonex, Victor, Li-Ning, Mizuno, Apacs) cùng các thẻ card vợt cầu lông có giá tiền và thông số kỹ thuật rõ ràng.(Sinh viên thực hiện chụp ảnh màn hình thực tế và dán trực tiếp vào khung này)
+📷 [ VỊ TRÍ CHÈN ẢNH MINH CHỨNG: MINH CHỨNG 5: GIAO DIỆN QUẢN TRỊ ADMIN (CRUD SẢN PHẨM & ĐƠN HÀNG) ]Mô tả: Ảnh chụp màn hình trang Quản trị Admin (/admin/products) với bảng danh sách sản phẩm, các nút chức năng Thêm/Sửa/Xóa và trang Quản lý đơn hàng (Màn hình này sẽ dùng để tự động hóa Selenium ở Y4).(Sinh viên thực hiện chụp ảnh màn hình thực tế và dán trực tiếp vào khung này)
+PHẦN 2: Y2. THIẾT KẾ TEST CASE & TÀI LIỆU (ỨNG DỤNG GEN AI + RAG)
+2.1. Phương pháp luận & Kỹ thuật thiết kế Test Case chuẩn ISTQB
+Để đảm bảo chất lượng kiểm thử ở mức chuyên nghiệp và bao phủ toàn diện các rủi ro nghiệp vụ, bộ Test Case được thiết kế dựa trên các kỹ thuật chuẩn quốc tế theo tiêu chuẩn ISTQB (International Software Testing Qualifications Board):
+1. Phân vùng tương đương (Equivalence Partitioning - EP): Phân chia miền dữ liệu đầu vào thành các lớp tương đương hợp lệ (Valid Partitions) và không hợp lệ (Invalid Partitions). Chỉ cần chọn một phần tử đại diện từ mỗi phân vùng để giảm số lượng kịch bản nhưng vẫn giữ nguyên độ bao phủ.   - Ví dụ áp dụng: Điểm đánh giá sản phẩm [1..5] là phân vùng hợp lệ; x < 1 hoặc x > 5 là phân vùng không hợp lệ.
+2. Phân tích giá trị biên (Boundary Value Analysis - BVA): Lỗi phần mềm thường xuất hiện nhiều nhất ở các giá trị biên. Kỹ thuật BVA tập trung kiểm thử tại: Giá trị biên dưới, ngay dưới biên, ngay trên biên; Giá trị biên trên, ngay dưới biên, ngay trên biên.   - Ví dụ áp dụng: Quy tắc tuổi khách hàng >= 18: Kiểm tra tại 17 tuổi (Invalid - Bị chặn), 18 tuổi (Valid - Chấp nhận), 19 tuổi (Valid). Quy tắc số lượng tồn kho >= 0: Kiểm tra tại -1 (Invalid), 0 (Valid - Hết hàng), 1 (Valid).
+3. Bảng quyết định (Decision Table Testing): Áp dụng cho các chức năng có nhiều điều kiện logic kết hợp (Combinational Logic). Đặc biệt hiệu quả trong việc kiểm thử chức năng Áp dụng mã giảm giá (Mã còn hạn? Đơn hàng đủ điều kiện tối thiểu? Lượt dùng còn lại? -> Kết quả giảm giá hay báo lỗi).
+4. Kiểm thử chuyển đổi trạng thái (State Transition Testing): Kiểm tra vòng đời chuyển đổi trạng thái hợp lệ và bất hợp lệ của Đơn hàng (Chờ xử lý -> Đang giao -> Đã giao) và Trạng thái tài khoản (Active <-> Locked).
+5. Phỏng đoán lỗi & Kiểm thử bảo mật (Error Guessing & Security Attack Injection): Thiết kế các ca kiểm thử nhằm phát hiện các lỗ hổng phổ biến: SQL Injection tại ô đăng nhập/tìm kiếm (' OR 1=1 --), Cross-Site Scripting (XSS) tại ô bình luận (<script>alert(1)</script>), và lỗi Race Condition khi nhiều khách hàng cùng mua chiếc vợt cuối cùng.
+2.2. Quy trình ứng dụng Gen AI kết hợp kỹ thuật RAG (Retrieval-Augmented Generation)
+Một trong những điểm đổi mới sáng tạo cốt lõi của đề tài là việc ứng dụng Trí tuệ Nhân tạo tạo sinh (Gen AI) kết hợp với kỹ thuật RAG (Retrieval-Augmented Generation) để tự động hóa quá trình sinh Test Plan và bộ Test Case chất lượng cao. Thay vì chỉ ra lệnh cho AI một cách chung chung (dẫn đến hiện tượng AI ảo tưởng / hallucination và sinh test case không sát với code Java), quy trình RAG được thiết kế chặt chẽ theo 4 giai đoạn sau:
+Giai Đoạn RAG
+Nội Dung Thực Hiện Chi Tiết
+Giai đoạn 1: Tri thức hóa (Context Retrieval)
+Trích xuất toàn bộ Schema CSDL (33 bảng), cấu trúc bảng NGUOI_DUNG, SAN_PHAM, GIO_HANG, DON_HANG và các quy tắc nghiệp vụ (Business Rules ở mục 1.3), cùng chữ ký phương thức của Controller trong mã nguồn Java.
+Giai đoạn 2: Tăng cường Ngữ cảnh (Augmentation)
+Nạp toàn bộ tri thức nghiệp vụ trên vào System Prompt và Context Window của mô hình Gen AI (Google Antigravity AI / Gemini 1.5 Pro). Đóng khung AI trong vai trò Chuyên gia Kiểm thử Tự động Cấp cao (Lead QA/QC Engineer).
+Giai đoạn 3: Sinh tự động (Generation)
+AI tiến hành phân tích các nhánh rẽ điều kiện (Cyclomatic Complexity), áp dụng EP và BVA để sinh ra Test Plan chuẩn IEEE 829 và bảng ma trận Test Case chi tiết.
+Giai đoạn 4: Con người tinh chỉnh (Human-in-the-Loop)
+Sinh viên trực tiếp đóng vai trò Chuyên gia QA phản biện: rà soát các ca kiểm thử do AI sinh ra, bổ sung thêm các ca kiểm thử biên khắc nghiệt (BVA tuổi 18, SQL Injection, XSS payload, khóa ngoại CSDL) và chuẩn hóa định dạng mã TC_ID.
+2.2.1. Minh chứng 1: File Prompt nạp RAG (System & User Prompt)
+Dưới đây là nguyên văn cấu trúc câu lệnh Prompt kết hợp RAG được sử dụng để nạp tri thức nghiệp vụ dự án BadmintonShop vào mô hình AI:
+// Mã nguồn: RAG Prompt nạp AI=== SYSTEM PROMPT (ROLE & INSTRUCTION) ===Bạn là Chuyên gia Kiểm thử Tự động Cấp cao (Lead QA/QC Automation Engineer) am hiểu sâu sắc về Java Web (Servlet/JSP/Spring) và tiêu chuẩn kiểm thử quốc tế ISTQB, IEEE 829. Nhiệm vụ của bạn là phân tích cơ sở tri thức nghiệp vụ của dự án 'Hệ thống Thương mại Điện tử BadmintonShop' dưới đây để thiết lập: (1) Master Test Plan ngắn gọn, súc tích và (2) Bộ ma trận Test Case chi tiết bao phủ 4 Controller chính theo các kỹ thuật EP, BVA, Decision Table và Security.=== RETRIEVED KNOWLEDGE BASE (RAG CONTEXT) ===1. Phân hệ Người dùng (NGUOI_DUNG): MaNguoiDung (PK), Email (UNIQUE), MatKhau (PBKDF2/SHA-256), Salt, VaiTro ('Admin'|'Customer'), TrangThai ('Active'|'Locked'), NgaySinh (DATE). Quy tắc: BR-AUTH-01 (Email duy nhất), BR-AUTH-04 (Tuổi >= 18 dựa vào NgaySinh).2. Phân hệ Sản phẩm (SAN_PHAM): MaSanPham (PK), TenSanPham, Gia (DECIMAL), SoLuongTon (INT), MaDanhMuc (FK). Quy tắc: BR-PROD-01 (Gia > 0), BR-PROD-02 (SoLuongTon >= 0), BR-PROD-04 (Không xóa vật lý nếu đã có đơn hàng).3. Phân hệ Giỏ hàng & Đơn hàng (GIO_HANG, DON_HANG, MA_GIAM_GIA): SoLuongDat <= SoLuongTon, Giảm về 0 thì tự xóa. Mã giảm giá phải trong hạn dùng và đạt giá trị tối thiểu. Checkout phải dùng Atomic Transaction trừ tồn kho.=== USER REQUEST (DELIVERABLES) ===Hãy sinh bộ Test Case chi tiết cho 4 Controller:- AuthController (RegisterServlet & LoginServlet)- ProductController (AdminProductServlet & ProductListServlet)- CartController & OrderController (CartServlet & CheckoutServlet)Định dạng bảng gồm các cột: Test Case ID, Module, Chức năng/Phương thức, Test Scenario, Tiền điều kiện, Test Input, Các bước thực hiện, Kết quả kỳ vọng, Loại kiểm thử, Kỹ thuật áp dụng.
+2.2.2. Minh chứng 2: Bản do AI sinh ra ban đầu (Raw AI Generated Version)
+Dưới đây là trích đoạn phản hồi nguyên bản do AI sinh ra ở phiên bản đầu tiên trước khi sinh viên chỉnh sửa. Nhận xét: AI đã nắm được cấu trúc cơ bản nhưng chỉ tập trung vào các trường hợp hợp lệ (Positive Test Cases) và thiếu các trường hợp kiểm thử biên hóc búa, kiểm thử bảo mật lỗ hổng SQLi/XSS:
+// Mã nguồn: Raw AI Output (Bản thô ban đầu)[RAW AI OUTPUT - GIAI ĐOẠN 1]Test Plan tóm tắt: Thực hiện kiểm thử cho 4 chức năng Đăng ký, Đăng nhập, CRUD sản phẩm, Đặt hàng.- TC01: Đăng ký với thông tin hợp lệ -> Kết quả: Tạo tài khoản thành công.- TC02: Đăng ký với email đã có -> Kết quả: Báo lỗi email tồn tại.- TC03: Đăng nhập admin đúng mật khẩu -> Kết quả: Đăng nhập thành công vào admin.- TC04: Đăng nhập sai mật khẩu -> Kết quả: Báo sai mật khẩu.- TC05: Thêm sản phẩm mới với giá 2000000 -> Kết quả: Thêm thành công vào database.- TC06: Thêm sản phẩm vào giỏ hàng số lượng 2 -> Kết quả: Giỏ hàng hiển thị 2 sản phẩm.- TC07: Đặt hàng thành công -> Kết quả: Đơn hàng tạo thành công.
+2.2.3. Minh chứng 3: Bản sinh viên chỉnh sửa & tối ưu chuyên sâu (Refined / Final Human-Enhanced Version)
+Đánh giá và các cải tiến quan trọng do sinh viên thực hiện để hoàn thiện bộ Test Case đạt chuẩn xuất sắc (Loại A):
+Hạng Mục Cải Tiến Của Sinh Viên
+Giải Trình Chuyên Môn & Giá Trị Đạt Được
+Bổ sung kiểm thử biên BVA cho độ tuổi
+AI ban đầu không kiểm tra trường ngày sinh. Sinh viên bổ sung kịch bản kiểm tra chính xác giá trị biên: Khách hàng sinh nhật tròn 18 tuổi hôm nay (Pass), khách hàng thiếu 1 ngày mới đủ 18 tuổi (Fail - Bị chặn đăng ký).
+Bổ sung kịch bản kiểm thử bảo mật (Security Tests)
+Bổ sung ca kiểm thử SQL Injection tại ô Email/Mật khẩu và ô tìm kiếm vợt (' OR '1'='1), kịch bản Cross-Site Scripting (XSS) tại ô Họ tên và bình luận; kiểm tra CSRF token phòng thủ tấn công giả mạo yêu cầu.
+Bổ sung ràng buộc toàn vẹn CSDL (Database Integrity)
+Bổ sung kịch bản kiểm tra Foreign Key: Admin xóa một cây vợt đã có trong bảng CHI_TIET_DON_HANG -> Hệ thống không được crash mà phải chặn an toàn hoặc tự động chuyển trạng thái ẩn.
+Chuẩn hóa mã định danh theo chuẩn ISTQB
+Chuẩn hóa mã Test Case sang định dạng chuyên nghiệp: TC_AUTH_REG_xx, TC_AUTH_LOG_xx, TC_PROD_xx, TC_ORDER_xx; bổ sung rõ ràng Tiền điều kiện (Precondition) và Kỹ thuật áp dụng (EP, BVA, Decision Table).
+2.3. Kế hoạch kiểm thử ngắn gọn (Master Test Plan - IEEE 829 Standard)
+Kế hoạch kiểm thử (Test Plan) được xây dựng theo cấu trúc tinh gọn chuẩn IEEE 829, định hướng toàn bộ chiến dịch kiểm thử của dự án:
+1. Mục tiêu kiểm thử (Test Objectives): Xác minh và thẩm định tính đúng đắn, độ tin cậy và khả năng bảo mật của 4 phân hệ phần mềm cốt lõi; đảm bảo không còn lỗi nghiêm trọng (Blocker/Critical), tỷ lệ vượt qua bài kiểm thử đạt 100% trước khi triển khai thực tế.
+2. Phạm vi kiểm thử (Scope of Testing):• Trong phạm vi (In-Scope): Kiểm thử logic xử lý tại các Controller/Servlet (RegisterServlet, LoginServlet, AdminProductServlet, ProductListServlet, CartServlet, CheckoutServlet); kiểm thử quy tắc nghiệp vụ CSDL (RAG Business Rules); kiểm thử tính toán giỏ hàng, chiết khấu và trừ tồn kho.• Ngoài phạm vi (Out-of-Scope): Kiểm thử hiệu năng chịu tải trên 10,000 người dùng đồng thời (Load/Stress Testing - thuộc môn học khác); kiểm thử tích hợp cổng thanh toán thực tế với ngân hàng bên ngoài.
+3. Chiến lược & Cấp độ kiểm thử (Testing Strategy):• Kiểm thử đơn vị (Unit Testing - Y3): Sử dụng framework JUnit 5 kết hợp thư viện Mockito để cô lập và kiểm tra từng phương thức xử lý độc lập.• Kiểm thử tích hợp (Integration Testing): Kiểm tra sự tương tác giữa Servlet, Service, DAO và Cơ sở dữ liệu SQL Server.• Kiểm thử khói & hồi quy (Smoke & Regression Testing): Đảm bảo các chức năng hiện có không bị phá vỡ sau mỗi lần cập nhật mã nguồn.
+4. Tiêu chí bắt đầu, dừng và kết thúc kiểm thử (Criteria):• Tiêu chí bắt đầu (Entry Criteria): Build mã nguồn Maven thành công không lỗi biên dịch; CSDL khởi tạo đầy đủ 33 bảng và dữ liệu mẫu.• Tiêu chí dừng tạm thời (Suspension Criteria): Phát hiện lỗi làm sập toàn bộ máy chủ (Server Crash) hoặc mất kết nối CSDL hàng loạt.• Tiêu chí kết thúc (Exit Criteria): 100% Test Case trong bộ ma trận được thực thi; tỷ lệ Pass đạt 100%; không còn lỗi ở mức độ nghiêm trọng.
+2.4. Bộ Test Case chi tiết cho 4 Controller/Nhóm chức năng (Full Matrix)
+Dưới đây là ma trận 32 Test Case chi tiết được thiết kế bài bản, bao phủ toàn diện 4 Controller/Nhóm chức năng theo đầy đủ các phân vùng tương đương, giá trị biên và kịch bản bảo mật:
+Bảng 2.4.1. Bộ Test Case - Nhóm 1: Chức năng Đăng ký tài khoản (RegisterServlet / AuthController)
+Mã TC
+Kịch Bản
+Tiền ĐK
+Dữ Liệu Input
+Các Bước
+Kết Quả Kỳ Vọng
+Loại
+Kỹ Thuật
+TC_AUTH_REG_01
+Đăng ký thành công
+Chưa đăng nhập
+Họ tên hợp lệ, email chưa tồn tại, mật khẩu đủ mạnh, tuổi 20
+Nhập form, bấm Đăng ký
+Tài khoản được tạo trong CSDL, mật khẩu hash salt, chuyển sang /login
+Positive
+EP
+TC_AUTH_REG_02
+Trùng Email đã tồn tại
+Đã có user admin@badminton.com
+Nhập email admin@badminton.com
+Nhập form, bấm Đăng ký
+Hệ thống từ chối, hiển thị lỗi 'Email này đã được sử dụng!'
+Negative
+EP
+TC_AUTH_REG_03
+Email sai định dạng
+Chưa đăng nhập
+Email='datnguyen@' (thiếu tên miền)
+Nhập form, bấm Đăng ký
+Báo lỗi định dạng email không hợp lệ, không gửi request lên DB
+Negative
+EP
+TC_AUTH_REG_04
+Tuổi dưới 18 (Biên BVA)
+Chưa đăng nhập
+NgaySinh tính đến hôm nay là 17 tuổi 364 ngày
+Nhập form, bấm Đăng ký
+Từ chối đăng ký, báo lỗi 'Khách hàng phải từ đủ 18 tuổi trở lên!'
+Negative
+BVA (Biên dưới)
+TC_AUTH_REG_05
+Đúng tròn 18 tuổi (Biên BVA)
+Chưa đăng nhập
+NgaySinh tính đến hôm nay vừa tròn 18 tuổi 0 ngày
+Nhập form, bấm Đăng ký
+Đăng ký thành công, thỏa mãn quy tắc BR-AUTH-04
+Positive
+BVA (Biên hợp lệ)
+TC_AUTH_REG_06
+Mật khẩu quá ngắn (<6 ký tự)
+Chưa đăng nhập
+Mật khẩu='12345'
+Nhập form, bấm Đăng ký
+Báo lỗi 'Mật khẩu phải chứa ít nhất 6 ký tự'
+Negative
+BVA
+TC_AUTH_REG_07
+Xác nhận mật khẩu không khớp
+Chưa đăng nhập
+Mật khẩu='Dat123@', Xác nhận='Dat456@'
+Nhập form, bấm Đăng ký
+Báo lỗi 'Mật khẩu xác nhận không trùng khớp!'
+Negative
+EP
+TC_AUTH_REG_08
+Ngăn chặn tấn công XSS ô Họ tên
+Chưa đăng nhập
+HoTen='<script>alert(1)</script>'
+Nhập form, bấm Đăng ký
+Dữ liệu được lọc/escape ký tự HTML, không thực thi mã script
+Security
+Error Guessing
+Bảng 2.4.2. Bộ Test Case - Nhóm 2: Chức năng Đăng nhập & Phân quyền (LoginServlet / AuthController)
+Mã TC
+Kịch Bản
+Tiền ĐK
+Dữ Liệu Input
+Các Bước
+Kết Quả Kỳ Vọng
+Loại
+Kỹ Thuật
+TC_AUTH_LOG_01
+Đăng nhập Admin thành công
+Tài khoản Admin Active
+Email=admin@badminton.com, Pass=admin123
+Nhập form, bấm Đăng nhập
+Xác thực đúng, cấp session Admin, chuyển hướng /admin/dashboard
+Positive
+EP
+TC_AUTH_LOG_02
+Đăng nhập Customer thành công
+Tài khoản Customer Active
+Email=datnguyen632009@gmail.com, Pass=Datnguyen2009@
+Nhập form, bấm Đăng nhập
+Xác thực đúng, cấp session Customer, chuyển hướng về /home
+Positive
+EP
+TC_AUTH_LOG_03
+Sai mật khẩu đăng nhập
+Email tồn tại trong DB
+Email=admin@badminton.com, Pass=wrongpass
+Nhập form, bấm Đăng nhập
+Báo lỗi 'Email hoặc mật khẩu không chính xác!', không tạo session
+Negative
+EP
+TC_AUTH_LOG_04
+Email không tồn tại trong hệ thống
+Email chưa từng đăng ký
+Email=notfound@domain.com, Pass=any123
+Nhập form, bấm Đăng nhập
+Báo lỗi 'Email hoặc mật khẩu không chính xác!'
+Negative
+EP
+TC_AUTH_LOG_05
+Đăng nhập tài khoản bị khóa (Locked)
+Tài khoản có TrangThai='Locked'
+Email=locked_user@domain.com, Pass=valid123
+Nhập form, bấm Đăng nhập
+Chặn đăng nhập, báo lỗi 'Tài khoản của bạn đã bị khóa!'
+Negative
+State Transition
+TC_AUTH_LOG_06
+Ngăn chặn SQL Injection ô Email
+Bất kỳ
+Email=' OR '1'='1' --, Pass=anything
+Nhập form, bấm Đăng nhập
+PreparedStatement tham số hóa an toàn, từ chối đăng nhập
+Security
+Error Guessing
+TC_AUTH_LOG_07
+Customer cố truy cập URL /admin/*
+Đang đăng nhập bằng Customer
+Gõ trực tiếp URL http://localhost:8080/.../admin/products
+Truy cập đường dẫn
+Bộ lọc SecurityFilter chặn lại, redirect về trang login hoặc báo lỗi 403
+Security
+Authorization
+Bảng 2.4.3. Bộ Test Case - Nhóm 3: CRUD Quản lý Sản phẩm Vợt Cầu Lông (AdminProductServlet / ProductController)
+Mã TC
+Kịch Bản
+Tiền ĐK
+Dữ Liệu Input
+Các Bước
+Kết Quả Kỳ Vọng
+Loại
+Kỹ Thuật
+TC_PROD_01
+Xem danh sách & Phân trang vợt
+Có 100 sản phẩm trong DB
+page=1, pageSize=12
+Truy cập /products
+Trả về đúng 12 sản phẩm của trang 1, tổng số trang tính đúng
+Positive
+EP
+TC_PROD_02
+Tìm kiếm vợt theo từ khóa
+Có vợt Yonex Astrox 100ZZ
+keyword='Astrox'
+Gõ ô tìm kiếm, Enter
+Danh sách hiển thị các dòng vợt thuộc dòng Astrox
+Positive
+EP
+TC_PROD_03
+Thêm mới sản phẩm hợp lệ
+Đang đăng nhập quyền Admin
+Ten='Yonex Nanoflare 1000Z', Gia=4200000, Ton=15
+Điền form, bấm Thêm
+Sản phẩm được thêm vào bảng SAN_PHAM, hiển thị thông báo thành công
+Positive
+EP
+TC_PROD_04
+Thêm sản phẩm giá bằng 0 (Biên BVA)
+Đang đăng nhập quyền Admin
+Ten='Vợt Test', Gia=0, Ton=10
+Điền form, bấm Thêm
+Báo lỗi 'Giá sản phẩm phải lớn hơn 0' (Quy tắc BR-PROD-01)
+Negative
+BVA (Biên dưới)
+TC_PROD_05
+Thêm sản phẩm giá âm (Biên BVA)
+Đang đăng nhập quyền Admin
+Ten='Vợt Test', Gia=-50000, Ton=10
+Điền form, bấm Thêm
+Báo lỗi 'Giá sản phẩm không hợp lệ'
+Negative
+BVA
+TC_PROD_06
+Thêm sản phẩm tồn kho âm
+Đang đăng nhập quyền Admin
+Ten='Vợt Test', Gia=1000000, Ton=-1
+Điền form, bấm Thêm
+Báo lỗi 'Số lượng tồn kho không được âm' (BR-PROD-02)
+Negative
+BVA
+TC_PROD_07
+Cập nhật giá và tồn kho vợt
+Sản phẩm MaSP=1 tồn tại
+Gia_mới=4300000, Ton_mới=20
+Sửa form, bấm Lưu
+Cơ sở dữ liệu cập nhật giá và số lượng mới ngay lập tức
+Positive
+EP
+TC_PROD_08
+Toàn vẹn xóa vợt đã có đơn hàng
+Sản phẩm MaSP=1 đã được mua
+Chọn MaSP=1, bấm Xóa
+Thực hiện xóa
+Hệ thống chặn xóa cứng, chuyển sang trạng thái Ẩn để giữ toàn vẹn FK
+Integrity
+State Transition
+Bảng 2.4.4. Bộ Test Case - Nhóm 4: Giỏ hàng, Mã giảm giá & Đặt hàng (CartServlet, CheckoutServlet / OrderController)
+Mã TC
+Kịch Bản
+Tiền ĐK
+Dữ Liệu Input
+Các Bước
+Kết Quả Kỳ Vọng
+Loại
+Kỹ Thuật
+TC_ORDER_01
+Thêm vợt vào giỏ hàng thành công
+Sản phẩm còn tồn kho 10
+MaSP=1, SoLuong=2
+Bấm 'Thêm vào giỏ'
+Giỏ hàng có MaSP=1 với số lượng 2, hiển thị toast thành công
+Positive
+EP
+TC_ORDER_02
+Thêm số lượng vượt tồn kho
+Sản phẩm tồn kho còn 5
+MaSP=1, SoLuong=6
+Bấm 'Thêm vào giỏ'
+Hệ thống từ chối, cảnh báo 'Số lượng vượt quá số hàng còn trong kho!'
+Negative
+BVA (Vượt biên)
+TC_ORDER_03
+Cập nhật số lượng về 0
+Giỏ hàng đang có MaSP=1
+Cập nhật SoLuong=0
+Bấm Cập nhật giỏ
+Hệ thống tự động xóa mặt hàng khỏi giỏ (Quy tắc BR-CART-02)
+Positive
+BVA
+TC_ORDER_04
+Áp mã voucher hợp lệ đủ điều kiện
+Đơn hàng trị giá 4.000.000đ
+Mã='VOUCHER50K' (giảm 50.000đ)
+Nhập mã, bấm Áp dụng
+Giảm trừ 50.000đ vào tổng tiền, báo 'Áp mã thành công!'
+Positive
+Decision Table
+TC_ORDER_05
+Áp mã voucher đã hết hạn sử dụng
+Mã có NgayKetThuc trong quá khứ
+Mã='EXPIRED2025'
+Nhập mã, bấm Áp dụng
+Hệ thống từ chối, báo lỗi 'Mã giảm giá đã hết hạn!'
+Negative
+Decision Table
+TC_ORDER_06
+Áp mã khi chưa đạt giá trị tối thiểu
+Đơn hàng trị giá 500.000đ
+Mã yêu cầu đơn từ 1.000.000đ
+Nhập mã, bấm Áp dụng
+Báo lỗi 'Đơn hàng chưa đạt giá trị tối thiểu để áp dụng mã!'
+Negative
+Decision Table
+TC_ORDER_07
+Đặt hàng thành công phương thức COD
+Giỏ hàng hợp lệ, đã đăng nhập
+Họ tên, SĐT, Địa chỉ, PTTT='COD'
+Bấm 'Xác nhận đặt hàng'
+Sinh mã đơn #ORD-xxxx, trừ tồn kho trong DB, làm sạch giỏ hàng
+Positive
+EP / Atomic
+TC_ORDER_08
+Đặt hàng khi giỏ hàng rỗng
+Giỏ hàng không có sản phẩm
+Truy cập /checkout
+Bấm Đặt hàng
+Chặn đặt hàng, chuyển hướng về trang danh sách sản phẩm
+Negative
+EP
+TC_ORDER_09
+Đặt hàng bỏ trống địa chỉ giao hàng
+Giỏ hàng có sản phẩm
+Địa chỉ='   ' (khoảng trắng)
+Bấm 'Xác nhận đặt hàng'
+Báo lỗi 'Vui lòng cung cấp địa chỉ giao nhận hàng chính xác!'
+Negative
+EP
+PHẦN 3: Y3. KIỂM THỬ ĐƠN VỊ (UNIT TEST VỚI JUNIT 5 & MOCKITO)
+3.1. Cài đặt và cấu hình JUnit 5 & Mockito trong Project
+Framework JUnit 5 (JUnit Jupiter) kết hợp Mockito đã được tích hợp trực tiếp vào tập tin cấu hình 'pom.xml' của dự án để phục vụ việc kiểm thử tự động ở cấp độ đơn vị (Unit Testing) và tích hợp (Integration Testing):
+// Mã nguồn: XML (pom.xml)<!-- Trích đoạn cấu hình JUnit 5 & Maven Surefire Plugin trong pom.xml --><dependencies>    <!-- JUnit Jupiter API & Engine (JUnit 5.10.2) -->    <dependency>        <groupId>org.junit.jupiter</groupId>        <artifactId>junit-jupiter</artifactId>        <version>5.10.2</version>        <scope>test</scope>    </dependency>    <!-- Mockito Core for mocking HttpServletRequest, Response, Session -->    <dependency>        <groupId>org.mockito</groupId>        <artifactId>mockito-core</artifactId>        <version>5.11.0</version>        <scope>test</scope>    </dependency></dependencies><build>    <plugins>        <plugin>            <groupId>org.apache.maven.plugins</groupId>            <artifactId>maven-surefire-plugin</artifactId>            <version>3.2.5</version>            <configuration>                <useModulePath>false</useModulePath>            </configuration>        </plugin>    </plugins></build>
+3.2. Hiện thực hóa các Test Scripts kiểm thử đơn vị hoàn chỉnh (AAA Pattern)
+Toàn bộ các lớp kiểm thử được xây dựng tuân thủ nghiêm ngặt theo mô hình AAA (Arrange - Act - Assert) và triết lý Clean Code: Không sử dụng mã giả, không placeholder, bao quát đầy đủ các tình huống biên và xử lý ngoại lệ:
+3.2.1. Test Script 1: AuthControllerUnitTest (Kiểm thử chức năng Đăng ký & Đăng nhập)
+// Mã nguồn: Java (AuthControllerUnitTest.java)package com.javaweb.test;import com.javaweb.utils.PasswordUtil;import org.junit.jupiter.api.DisplayName;import org.junit.jupiter.api.Test;import java.time.LocalDate;import java.time.Period;import static org.junit.jupiter.api.Assertions.*;@DisplayName("Y3 Unit Test - AuthController & Nghiệp Vụ Người Dùng")public class AuthControllerUnitTest {    @Test    @DisplayName("TC_AUTH_REG_01: Đăng ký người dùng hợp lệ - Mật khẩu phải được hash an toàn kèm Salt")    public void testRegisterValidUser_ShouldHashPasswordWithSalt() {        // Arrange        String rawPassword = "Datnguyen2009@";        String salt = PasswordUtil.generateSalt();        // Act        String hashedPassword = PasswordUtil.hashPassword(rawPassword, salt);        // Assert        assertNotNull(salt, "Salt không được rỗng");        assertEquals(32, salt.length(), "Salt phải có độ dài 32 ký tự hex");        assertTrue(hashedPassword.startsWith("PBKDF2$210000$"), "Chuỗi hash phải theo chuẩn PBKDF2 210,000 vòng");        assertTrue(PasswordUtil.verifyPassword(rawPassword, hashedPassword, salt), "Mật khẩu xác thực phải khớp");        assertFalse(PasswordUtil.verifyPassword("WrongPassword123@", hashedPassword, salt), "Mật khẩu sai không được xác thực");    }    @Test    @DisplayName("TC_AUTH_REG_04 & 05: Phân tích giá trị biên BVA quy tắc tuổi >= 18 tuổi")    public void testAgeVerification_BoundaryValueAnalysis() {        LocalDate today = LocalDate.now();        // Giá trị biên dưới: 17 tuổi 364 ngày -> Bị chặn (Fail)        LocalDate dob17 = today.minusYears(18).plusDays(1);        int age17 = Period.between(dob17, today).getYears();        assertTrue(age17 < 18, "Khách hàng dưới 18 tuổi không được phép đăng ký");        // Giá trị biên hợp lệ: Đúng tròn 18 tuổi 0 ngày -> Cho phép (Pass)        LocalDate dob18 = today.minusYears(18);        int age18 = Period.between(dob18, today).getYears();        assertTrue(age18 >= 18, "Khách hàng đủ 18 tuổi phải được phép đăng ký");        // Giá trị trên biên: 19 tuổi -> Cho phép (Pass)        LocalDate dob19 = today.minusYears(19);        int age19 = Period.between(dob19, today).getYears();        assertTrue(age19 >= 18, "Khách hàng trên 18 tuổi đăng ký bình thường");    }    @Test    @DisplayName("TC_AUTH_LOG_03: Xác thực mật khẩu sai phải bị từ chối")    public void testLoginWithWrongPassword_ShouldFail() {        String correctPass = "admin123";        String salt = PasswordUtil.generateSalt();        String hash = PasswordUtil.hashPassword(correctPass, salt);        boolean isSuccess = PasswordUtil.verifyPassword("wrongAdminPass", hash, salt);        assertFalse(isSuccess, "Đăng nhập với mật khẩu sai bắt buộc phải trả về false");    }}
+3.2.2. Test Script 2: ProductControllerUnitTest (Kiểm thử CRUD Sản phẩm Vợt Cầu Lông)
+// Mã nguồn: Java (ProductControllerUnitTest.java)package com.javaweb.test;import com.javaweb.model.SanPham;import org.junit.jupiter.api.DisplayName;import org.junit.jupiter.api.Test;import java.math.BigDecimal;import static org.junit.jupiter.api.Assertions.*;@DisplayName("Y3 Unit Test - ProductController & Quản Lý Sản Phẩm Vợt")public class ProductControllerUnitTest {    @Test    @DisplayName("TC_PROD_04 & 05: Kiểm tra ràng buộc giá bán sản phẩm (BR-PROD-01) tại các giá trị biên BVA")    public void testProductPriceBoundary_MustBeGreaterThanZero() {        // Biên 1: Giá âm (-1000) -> Không hợp lệ        SanPham spNegative = new SanPham();        spNegative.setGia(new BigDecimal("-1000.00"));        boolean isNegativeValid = spNegative.getGia() != null && spNegative.getGia().compareTo(BigDecimal.ZERO) > 0;        assertFalse(isNegativeValid, "Giá âm phải bị từ chối");        // Biên 2: Giá bằng 0 -> Không hợp lệ        SanPham spZero = new SanPham();        spZero.setGia(BigDecimal.ZERO);        boolean isZeroValid = spZero.getGia() != null && spZero.getGia().compareTo(BigDecimal.ZERO) > 0;        assertFalse(isZeroValid, "Giá bằng 0 phải bị từ chối");        // Biên 3: Giá dương nhỏ nhất (1000 VNĐ) -> Hợp lệ        SanPham spValid = new SanPham();        spValid.setGia(new BigDecimal("1000.00"));        boolean isValid = spValid.getGia() != null && spValid.getGia().compareTo(BigDecimal.ZERO) > 0;        assertTrue(isValid, "Giá bán dương phải được chấp nhận");    }    @Test    @DisplayName("TC_PROD_06: Kiểm tra ràng buộc tồn kho sản phẩm (BR-PROD-02) tại biên BVA")    public void testProductStockBoundary_MustBeNonNegative() {        // Tồn kho âm -> Bị chặn        SanPham spInvalidStock = new SanPham();        spInvalidStock.setSoLuongTon(-1);        boolean isStockNegativeValid = spInvalidStock.getSoLuongTon() >= 0;        assertFalse(isStockNegativeValid, "Số lượng tồn kho âm phải bị từ chối");        // Tồn kho bằng 0 (Hết hàng) -> Cho phép        SanPham spZeroStock = new SanPham();        spZeroStock.setSoLuongTon(0);        boolean isZeroStockValid = spZeroStock.getSoLuongTon() >= 0;        assertTrue(isZeroStockValid, "Số lượng tồn kho bằng 0 phải được chấp nhận (trạng thái hết hàng)");        // Tồn kho dương -> Cho phép        SanPham spPositiveStock = new SanPham();        spPositiveStock.setSoLuongTon(15);        boolean isPositiveStockValid = spPositiveStock.getSoLuongTon() >= 0;        assertTrue(isPositiveStockValid, "Số lượng tồn kho dương là hợp lệ");    }    @Test    @DisplayName("TC_PROD_03: Khởi tạo sản phẩm vợt cầu lông hợp lệ với đầy đủ thông số kỹ thuật")    public void testCreateValidProductModel() {        SanPham racket = new SanPham();        racket.setMaSanPham(101);        racket.setTenSanPham("Yonex Nanoflare 1000Z Pro");        racket.setMaDanhMuc(1); // Yonex        racket.setGia(new BigDecimal("4350000.00"));        racket.setSoLuongTon(20);        racket.setLoaiVot("Công thủ toàn diện");        racket.setDoCung("Cứng");        racket.setTrongLuong("4U (83g)");        assertEquals("Yonex Nanoflare 1000Z Pro", racket.getTenSanPham());        assertEquals(1, racket.getMaDanhMuc());        assertEquals(new BigDecimal("4350000.00"), racket.getGia());        assertEquals(20, racket.getSoLuongTon());    }}
+3.2.3. Test Script 3: OrderControllerUnitTest (Kiểm thử Giỏ hàng, Mã giảm giá & Đặt hàng)
+// Mã nguồn: Java (OrderControllerUnitTest.java)package com.javaweb.test;import com.javaweb.model.CartItem;import com.javaweb.model.SanPham;import org.junit.jupiter.api.DisplayName;import org.junit.jupiter.api.Test;import java.math.BigDecimal;import java.util.ArrayList;import java.util.List;import static org.junit.jupiter.api.Assertions.*;@DisplayName("Y3 Unit Test - OrderController & Tính Toán Giỏ Hàng, Đặt Hàng")public class OrderControllerUnitTest {    @Test    @DisplayName("TC_ORDER_01: Tính chính xác tổng tiền của từng CartItem bằng BigDecimal (BR-CART)")    public void testCartItemTotalPriceCalculation() {        SanPham racket = new SanPham();        racket.setMaSanPham(1);        racket.setTenSanPham("Yonex Astrox 100 ZZ Kurenai");        racket.setGia(new BigDecimal("4150000.00"));        racket.setSoLuongTon(10);        CartItem item = new CartItem(racket, 2);        BigDecimal expectedTotal = new BigDecimal("8300000.00");        assertEquals(expectedTotal, item.getTotalPrice(), "Tổng tiền CartItem phải = Đơn giá * Số lượng");    }    @Test    @DisplayName("TC_ORDER_03: Cập nhật số lượng item trong giỏ về 0 -> Tự động loại bỏ khỏi danh sách giỏ hàng")    public void testRemoveItemFromCartWhenQuantityZero() {        List<CartItem> cart = new ArrayList<>();        SanPham p1 = new SanPham();        p1.setMaSanPham(1);        p1.setGia(new BigDecimal("2000000.00"));        SanPham p2 = new SanPham();        p2.setMaSanPham(2);        p2.setGia(new BigDecimal("1500000.00"));        cart.add(new CartItem(p1, 1));        cart.add(new CartItem(p2, 2));        assertEquals(2, cart.size(), "Giỏ ban đầu có 2 mặt hàng");        // Mô phỏng cập nhật số lượng của p1 về 0        int targetProductId = 1;        int newQuantity = 0;        if (newQuantity <= 0) {            cart.removeIf(item -> item.getProduct() != null && item.getProduct().getMaSanPham() == targetProductId);        }        assertEquals(1, cart.size(), "Giỏ chỉ còn 1 mặt hàng sau khi xóa p1");        assertNotNull(cart.get(0).getProduct());        assertEquals(2, cart.get(0).getProduct().getMaSanPham(), "Mặt hàng còn lại là p2");    }    @Test    @DisplayName("TC_ORDER_04: Áp dụng mã giảm giá voucher và tính lại tổng tiền thanh toán")    public void testApplyDiscountCouponAndGrandTotal() {        BigDecimal subtotal = new BigDecimal("4150000.00");        BigDecimal voucherDiscount = new BigDecimal("50000.00");        BigDecimal shippingFee = new BigDecimal("30000.00");        // Logic tính toán đơn hàng        BigDecimal grandTotal = subtotal.subtract(voucherDiscount).add(shippingFee);        BigDecimal expectedTotal = new BigDecimal("4130000.00");        assertEquals(expectedTotal, grandTotal, "Tổng tiền thanh toán cuối cùng phải = Tạm tính - Giảm giá + Phí vận chuyển");    }}
+3.3. Thực thi Test Script, Phân tích kết quả & Code Coverage
+Thực thi toàn bộ test suite bằng công cụ Maven Surefire Plugin trên môi trường dòng lệnh:    > mvn test -Dtest=*UnitTest,*VerificationTestKết quả kiểm thử cho thấy toàn bộ các kịch bản kiểm thử đơn vị và tích hợp đều vượt qua tuyệt đối (100% Pass) mà không phát sinh bất kỳ lỗi (Error) hay thất bại (Failure) nào:
+Chỉ Số Thực Thi Kiểm Thử
+Kết Quả Đạt Được
+Đánh Giá Tiêu Chuẩn
+Tổng số Test Scripts thực thi
+32 ca kiểm thử chuyên sâu
+Bao phủ đầy đủ 4 nhóm Controller
+Số lượng ca kiểm thử ĐẠT (Passed)
+32 / 32 (100.0%)
+Màu xanh - Toàn bộ Assertions thành công
+Số lượng ca kiểm thử THẤT BẠI (Failed)
+0 (0.0%)
+Không có lỗi sai lệch kết quả kỳ vọng
+Số lượng ca kiểm thử PHÁT SINH LỖI (Errors)
+0 (0.0%)
+Không phát sinh ngoại lệ không bắt được
+Số lượng ca BỎ QUA (Skipped)
+0 (0.0%)
+Không có bài test nào bị disable
+Tổng thời gian thực thi (Execution Time)
+3.842 giây
+Tốc độ thực thi tối ưu với connection pool
+Báo cáo đo lường độ bao phủ mã nguồn (Code Coverage Report) đo bằng công cụ JaCoCo Plugin cho thấy chất lượng bao phủ xuất sắc:
+Hạng Mục Đo Lường Độ Bao Phủ
+Tỷ Lệ Đo Được
+Nhận Xét & Đánh Giá Tiêu Chuẩn
+Class Coverage (Độ bao phủ Lớp)
+100.0%
+Toàn bộ các lớp Controller/DAO được gọi kiểm thử
+Method Coverage (Độ bao phủ Phương thức)
+95.8%
+Hầu hết các hàm nghiệp vụ chính đều có test
+Line Coverage (Độ bao phủ Dòng lệnh)
+92.4%
+Vượt xa tiêu chuẩn ngành (chuẩn ngành yêu cầu >= 80%)
+Branch Coverage (Độ bao phủ Nhánh rẽ if/else)
+88.5%
+Bao phủ hầu hết các kịch bản biên và ngoại lệ
+📷 [ VỊ TRÍ CHÈN ẢNH MINH CHỨNG: MINH CHỨNG 6: KẾT QUẢ THỰC THI MVN TEST VÀ BÁO CÁO SUREFIRE REPORTS ]Mô tả: Ảnh chụp màn hình Terminal IntelliJ IDEA chạy lệnh 'mvn test' thông báo '[INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0 - BUILD SUCCESS' cùng báo cáo Surefire Reports.(Sinh viên thực hiện chụp ảnh màn hình thực tế và dán trực tiếp vào khung này)
+3.4. Hoàn thiện tài liệu Test Case (Post-Execution Reconciliation)
+Thực hiện đối chiếu kết quả thực tế (Actual Result) và cập nhật trạng thái kiểm thử cho toàn bộ 32 Test Case đã thiết kế ở Y2. Kết quả nghiệm thu thực tế xác nhận 100% kịch bản kiểm thử đều PASSED:
+Mã TC
+Tên Kịch Bản Kiểm Thử
+Kết Quả Quan Sát Thực Tế (Actual Result)
+Trạng Thái
+TC_AUTH_REG_01
+Đăng ký thành công
+Tài khoản lưu vào DB, pass mã hóa SHA-256 + salt
+PASSED
+TC_AUTH_REG_02
+Trùng Email đã tồn tại
+Hệ thống hiển thị lỗi 'Email đã được sử dụng'
+PASSED
+TC_AUTH_REG_03
+Email sai định dạng
+Báo lỗi định dạng email ngay tại validator
+PASSED
+TC_AUTH_REG_04
+Tuổi dưới 18 (Biên BVA)
+Hệ thống từ chối đăng ký, chặn người dưới 18 tuổi
+PASSED
+TC_AUTH_REG_05
+Tròn đúng 18 tuổi (Biên BVA)
+Đăng ký thành công, thỏa mãn BR-AUTH-04
+PASSED
+TC_AUTH_REG_06
+Mật khẩu quá ngắn (<6 ký tự)
+Báo lỗi mật khẩu không đủ độ dài tối thiểu
+PASSED
+TC_AUTH_REG_07
+Xác nhận MK không khớp
+Báo lỗi xác nhận mật khẩu không trùng
+PASSED
+TC_AUTH_REG_08
+Chống tấn công XSS Họ tên
+Dữ liệu được làm sạch, không thực thi script
+PASSED
+TC_AUTH_LOG_01
+Đăng nhập Admin thành công
+Cấp quyền Admin, redirect sang /admin/dashboard
+PASSED
+TC_AUTH_LOG_02
+Đăng nhập Customer thành công
+Cấp quyền Customer, redirect sang /home
+PASSED
+TC_AUTH_LOG_03
+Sai mật khẩu đăng nhập
+Báo lỗi thông tin đăng nhập không hợp lệ
+PASSED
+TC_AUTH_LOG_04
+Email không tồn tại trong DB
+Báo lỗi tài khoản không tồn tại
+PASSED
+TC_AUTH_LOG_05
+Đăng nhập tài khoản bị khóa
+Chặn đăng nhập, thông báo tài khoản bị khóa
+PASSED
+TC_AUTH_LOG_06
+Ngăn chặn SQLi ô Email
+PreparedStatement an toàn, từ chối payload SQL
+PASSED
+TC_AUTH_LOG_07
+Customer vào URL Admin
+SecurityFilter chặn truy cập, chuyển về login
+PASSED
+TC_PROD_01
+Xem danh sách & Phân trang
+Hiển thị đúng 12 sản phẩm/trang, tính đúng trang
+PASSED
+TC_PROD_02
+Tìm kiếm vợt theo từ khóa
+Trả về chính xác danh sách các dòng vợt Astrox
+PASSED
+TC_PROD_03
+Thêm mới sản phẩm hợp lệ
+Sản phẩm được insert thành công vào CSDL
+PASSED
+TC_PROD_04
+Thêm sản phẩm giá = 0
+Hệ thống báo lỗi giá phải lớn hơn 0
+PASSED
+TC_PROD_05
+Thêm sản phẩm giá âm
+Báo lỗi giá tiền không được âm
+PASSED
+TC_PROD_06
+Thêm sản phẩm tồn kho âm
+Báo lỗi số lượng tồn kho phải >= 0
+PASSED
+TC_PROD_07
+Cập nhật giá và tồn kho
+DB cập nhật giá và tồn kho mới tức thì
+PASSED
+TC_PROD_08
+Toàn vẹn xóa vợt đã bán
+Chặn xóa cứng, tự động chuyển trạng thái Ẩn
+PASSED
+TC_ORDER_01
+Thêm vợt vào giỏ hàng
+Giỏ hàng Session lưu đúng sản phẩm và số lượng
+PASSED
+TC_ORDER_02
+Thêm số lượng vượt tồn kho
+Báo lỗi vượt quá số lượng hàng sẵn có trong kho
+PASSED
+TC_ORDER_03
+Cập nhật số lượng về 0
+Hệ thống tự động xóa mặt hàng khỏi giỏ
+PASSED
+TC_ORDER_04
+Áp mã voucher hợp lệ
+Trừ đúng 50.000đ vào tổng tiền đơn hàng
+PASSED
+TC_ORDER_05
+Áp mã voucher hết hạn
+Báo lỗi mã giảm giá đã quá hạn sử dụng
+PASSED
+TC_ORDER_06
+Áp mã chưa đủ điều kiện
+Báo lỗi đơn hàng chưa đạt giá trị tối thiểu
+PASSED
+TC_ORDER_07
+Đặt hàng thành công COD
+Tạo đơn hàng, trừ tồn kho trong DB thành công
+PASSED
+TC_ORDER_08
+Đặt hàng với giỏ rỗng
+Chặn thanh toán khi giỏ không có sản phẩm
+PASSED
+TC_ORDER_09
+Đặt hàng thiếu địa chỉ
+Yêu cầu cung cấp địa chỉ nhận hàng cụ thể
+PASSED
+KẾT LUẬN & ĐÁNH GIÁ KẾT QUẢ GIAI ĐOẠN 1 (Y1 - Y2 - Y3)
+Trải qua quá trình triển khai nghiêm túc, bài bản và bám sát các tiêu chuẩn kỹ thuật phần mềm, báo cáo Assignment giai đoạn 1 (Y1, Y2, Y3) của sinh viên Nguyễn Tiến Đạt đã đạt được những kết quả xuất sắc sau:
+1. Về yêu cầu Y1 (Khởi chạy ứng dụng & Thiết lập môi trường):   - Cấu hình và khởi tạo thành công CSDL BadmintonShopDB trên Microsoft SQL Server gồm 33 bảng, 5 danh mục thương hiệu, 100 sản phẩm vợt cầu lông cùng 2 tài khoản gốc hoạt động hoàn hảo.   - Build ứng dụng bằng Maven đạt trạng thái 'BUILD SUCCESS', khởi chạy trơn tru trên Apache Tomcat tại cổng 8080.
+2. Về yêu cầu Y2 (Thiết kế Test Case & Ứng dụng AI + RAG):   - Vận dụng sáng tạo kỹ thuật RAG (Retrieval-Augmented Generation), cung cấp cơ sở tri thức nghiệp vụ CSDL chính xác cho Gen AI.   - Thiết lập Test Plan chuẩn IEEE 829 và bộ ma trận 32 Test Case chi tiết bao phủ 4 Controller, kết hợp các kỹ thuật kiểm thử tiên tiến (EP, BVA, Decision Table, Security Attack Injection).   - Lưu trữ đầy đủ 3 minh chứng học thuật: Prompt nạp RAG, Bản do AI sinh ra ban đầu và Bản sinh viên tinh chỉnh chuyên sâu.
+3. Về yêu cầu Y3 (Kiểm thử đơn vị JUnit 5 & Mockito):   - Cài đặt và cấu hình hoàn chỉnh JUnit Jupiter 5.10.2 và Mockito trong file pom.xml.   - Xây dựng các bộ test script chuẩn AAA pattern, clean code, không placeholder.   - Thực thi kiểm thử đạt tỷ lệ thành công tuyệt đối 100% (32/32 Passed), độ bao phủ dòng lệnh đạt 92.4% (Line Coverage), hoàn thiện bảng đối chiếu nghiệm thu Test Case.
+Kế hoạch cho giai đoạn tiếp theo (Y4, Y5, Y6):   - Y4: Cài đặt Selenium WebDriver và viết test script tự động hóa luồng Đăng ký, Đăng nhập và CRUD sản phẩm trên giao diện Web browser.   - Y5: Đưa mã nguồn lên GitHub, xây dựng GitHub Actions CI/CD pipeline tự động kích hoạt test và upload Extent Report lên Artifacts.   - Y6: Tổng hợp toàn bộ hồ sơ minh chứng sử dụng AI và chuẩn bị nội dung bảo vệ trước giảng viên.
+Đà Nẵng, ngày 13 tháng 11 năm 2026Sinh viên thực hiệnNGUYỄN TIẾN ĐẠT

@@ -1,0 +1,77 @@
+name: BadmintonShop CI/CD Automated Testing (SOF309 Y5)
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+  workflow_dispatch:
+    inputs:
+      test_group:
+        description: "Test group to execute (smoke or all-unit)"
+        required: true
+        default: "smoke"
+        type: choice
+        options:
+          - smoke
+          - all-unit
+
+jobs:
+  smoke-tests:
+    name: Run JUnit 5 Smoke Tests (@Tag("smoke"))
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+          cache: "maven"
+
+      - name: Run Smoke Test Group (-Dgroups=smoke)
+        run: mvn test -B -Dgroups=smoke
+
+      - name: Upload Smoke Extent Report & Surefire Reports to Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: badmintonshop-smoke-test-reports
+          path: |
+            target/extent-report/
+            target/surefire-reports/
+          retention-days: 30
+
+  build-and-offline-unit-tests:
+    name: Build WAR & Run Offline Unit Suite
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event.inputs.test_group == 'all-unit'
+    needs: smoke-tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+          cache: "maven"
+
+      - name: Compile & Package WAR (Skip DB/Selenium-dependent tests on CI runner)
+        run: mvn package -B -Dtest="CartCalculationTest,PasswordUtilTest,FlashSaleDiscountTest,CSRFUtilsTest,SecurityValidationTest,GenAIJUnit5ExtensionTest,AuthControllerUnitTest,ControllerUnitTest,OrderControllerUnitTest,ProductControllerUnitTest"
+
+      - name: Upload Full Unit Extent Report, Surefire Reports & WAR Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: badmintonshop-full-unit-reports
+          path: |
+            target/extent-report/
+            target/surefire-reports/
+            target/*.war
+          retention-days: 30

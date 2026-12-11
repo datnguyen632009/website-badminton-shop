@@ -1,0 +1,772 @@
+/* ============================================================================
+ * DASHBOARD V35 — WHITE & EMERALD GREEN GLASSMORPHISM DESIGN SYSTEM
+ * Badminton Shop Enterprise Admin V1
+ * Pure White + Radiant Emerald (#059669 / #10b981) | Frosted Glass | Smooth Motion
+ * ============================================================================ */
+
+:root {
+    --v35-bg-canvas: linear-gradient(135deg, #f3fbf7 0%, #ffffff 48%, #edf9f2 100%);
+    --v35-glass-bg: rgba(255, 255, 255, 0.82);
+    --v35-glass-bg-strong: rgba(255, 255, 255, 0.92);
+    --v35-glass-border: rgba(16, 185, 129, 0.16);
+    --v35-glass-border-hover: rgba(16, 185, 129, 0.38);
+    --v35-emerald-900: #064e3b;
+    --v35-emerald-800: #065f46;
+    --v35-emerald-700: #047857;
+    --v35-emerald-600: #059669;
+    --v35-emerald-500: #10b981;
+    --v35-emerald-400: #34d399;
+    --v35-emerald-100: #d1fae5;
+    --v35-emerald-50: #ecfdf5;
+    --v35-text-primary: #0f172a;
+    --v35-text-secondary: #475569;
+    --v35-text-muted: #64748b;
+    --v35-shadow-sm: 0 4px 16px -4px rgba(5, 150, 105, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+    --v35-shadow-md: 0 12px 32px -8px rgba(5, 150, 105, 0.13), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+    --v35-shadow-hover: 0 20px 42px -10px rgba(5, 150, 105, 0.20), 0 8px 18px -6px rgba(15, 23, 42, 0.06);
+    --v35-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Luminous White & Mint Canvas ── */
+body.v35-emerald-theme {
+    background: var(--v35-bg-canvas) !important;
+    color: var(--v35-text-primary);
+}
+
+body.v35-emerald-theme .admin-main-wrap {
+    background:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(52, 211, 153, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.05) 0%, transparent 45%),
+        linear-gradient(180deg, #f6fcf9 0%, #ffffff 55%, #f2fbf6 100%) !important;
+}
+
+/* ── Frosted Glass Panel Foundation ── */
+.v35-glass-card {
+    background: var(--v35-glass-bg) !important;
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--v35-glass-border) !important;
+    border-radius: 22px !important;
+    box-shadow: var(--v35-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    transition: transform 0.32s var(--v35-ease), box-shadow 0.32s var(--v35-ease), border-color 0.32s var(--v35-ease);
+    position: relative;
+    overflow: hidden;
+}
+
+.v35-glass-card:hover {
+    border-color: var(--v35-glass-border-hover) !important;
+    box-shadow: var(--v35-shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+.v35-glass-card .card-header {
+    background: linear-gradient(90deg, rgba(236, 253, 245, 0.65) 0%, rgba(255, 255, 255, 0.85) 100%) !important;
+    border-bottom: 1px solid rgba(16, 185, 129, 0.12) !important;
+    padding: 1.15rem 1.5rem !important;
+}
+
+/* ── Hero Banner V35 (White & Radiant Emerald Glass) ── */
+.v35-hero-banner {
+    background:
+        radial-gradient(circle at 92% 18%, rgba(16, 185, 129, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 8% 85%, rgba(52, 211, 153, 0.14) 0%, transparent 44%),
+        linear-gradient(125deg, rgba(255, 255, 255, 0.96) 0%, rgba(236, 253, 245, 0.94) 55%, rgba(209, 250, 229, 0.86) 100%) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(16, 185, 129, 0.24) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 14px 36px -10px rgba(5, 150, 105, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    padding: 1.6rem 1.85rem !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.v35-hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #059669 0%, #10b981 45%, #34d399 75%, #059669 100%);
+    background-size: 200% 100%;
+    animation: v35RibbonFlow 6s linear infinite;
+}
+
+@keyframes v35RibbonFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+.v35-badge-version {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.30);
+}
+
+.v35-badge-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.32rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #065f46;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.08);
+}
+
+.v35-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+    animation: v35PulseDot 2s infinite;
+}
+
+@keyframes v35PulseDot {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+    70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.v35-hero-title {
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 800;
+    color: #064e3b !important;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+}
+
+.v35-hero-title-accent {
+    background: linear-gradient(135deg, #059669 0%, #10b981 60%, #047857 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.v35-hero-sub {
+    color: #334155 !important;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+/* ── Action Buttons V35 ── */
+.v35-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.62rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.45);
+    text-decoration: none;
+    transition: all 0.28s var(--v35-ease);
+}
+
+.v35-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -6px rgba(5, 150, 105, 0.55);
+    filter: brightness(1.04);
+    color: #ffffff !important;
+}
+
+.v35-btn-glass {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.62rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #065f46 !important;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    box-shadow: 0 4px 12px -4px rgba(5, 150, 105, 0.12);
+    text-decoration: none;
+    transition: all 0.28s var(--v35-ease);
+}
+
+.v35-btn-glass:hover {
+    transform: translateY(-2px);
+    background: #ecfdf5;
+    border-color: #10b981;
+    color: #047857 !important;
+    box-shadow: 0 10px 22px -6px rgba(5, 150, 105, 0.22);
+}
+
+/* ── Filter Bar V35 (Fixes cut-off dd/mm/yyyy) ── */
+.v35-filter-bar {
+    background: rgba(255, 255, 255, 0.86) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(16, 185, 129, 0.18) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--v35-shadow-sm) !important;
+}
+
+.v35-filter-bar .filter-btn {
+    border-radius: 999px;
+    padding: 0.44rem 1.05rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #334155;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(16, 185, 129, 0.16);
+    transition: all 0.25s var(--v35-ease);
+}
+
+.v35-filter-bar .filter-btn:hover {
+    color: #047857;
+    background: #ecfdf5;
+    border-color: #10b981;
+    transform: translateY(-1px);
+}
+
+.v35-filter-bar .filter-btn.active {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 16px -4px rgba(5, 150, 105, 0.42);
+}
+
+.v35-date-input {
+    min-width: 152px !important;
+    border: 1px solid rgba(16, 185, 129, 0.22) !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #0f172a !important;
+    font-weight: 600;
+    font-size: 0.82rem !important;
+    border-radius: 10px !important;
+    padding: 0.38rem 0.65rem !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.v35-date-input:focus {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16) !important;
+}
+
+/* ── KPI Metric Cards V35 (White & Emerald Glassmorphism) ── */
+body.v35-emerald-theme .card.v35-kpi-card,
+.v35-kpi-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 252, 247, 0.90) 100%) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(16, 185, 129, 0.22) !important;
+    border-radius: 22px !important;
+    box-shadow: var(--v35-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    color: #0f172a !important;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.34s var(--v35-ease), box-shadow 0.34s var(--v35-ease), border-color 0.34s var(--v35-ease);
+}
+
+.v35-kpi-card::after {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -80%;
+    width: 45%;
+    height: 220%;
+    background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.10), transparent);
+    transform: rotate(22deg);
+    transition: left 0.75s var(--v35-ease);
+    pointer-events: none;
+}
+
+body.v35-emerald-theme .card.v35-kpi-card:hover,
+.v35-kpi-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(16, 185, 129, 0.45) !important;
+    box-shadow: var(--v35-shadow-hover) !important;
+}
+
+.v35-kpi-card:hover::after {
+    left: 135%;
+}
+
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-featured,
+.v35-kpi-card.v35-kpi-featured {
+    background: linear-gradient(135deg, #059669 0%, #047857 52%, #065f46 100%) !important;
+    border: 1px solid rgba(52, 211, 153, 0.48) !important;
+    color: #ffffff !important;
+    box-shadow: 0 16px 34px -10px rgba(5, 150, 105, 0.45) !important;
+}
+
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-sapphire,
+.v35-kpi-card.v35-kpi-sapphire {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 52%, #1d4ed8 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.50) !important;
+    color: #ffffff !important;
+    box-shadow: 0 16px 34px -10px rgba(2, 132, 199, 0.45) !important;
+}
+
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-sapphire:hover,
+.v35-kpi-card.v35-kpi-sapphire:hover {
+    border-color: rgba(125, 211, 252, 0.85) !important;
+    box-shadow: 0 22px 42px -10px rgba(2, 132, 199, 0.55) !important;
+}
+
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-amber,
+.v35-kpi-card.v35-kpi-amber {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 52%, #b45309 100%) !important;
+    border: 1px solid rgba(252, 211, 77, 0.55) !important;
+    color: #ffffff !important;
+    box-shadow: 0 16px 34px -10px rgba(217, 119, 6, 0.45) !important;
+}
+
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-amber:hover,
+.v35-kpi-card.v35-kpi-amber:hover {
+    border-color: rgba(253, 230, 138, 0.90) !important;
+    box-shadow: 0 22px 42px -10px rgba(217, 119, 6, 0.55) !important;
+}
+
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-violet,
+.v35-kpi-card.v35-kpi-violet {
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 52%, #4f46e5 100%) !important;
+    border: 1px solid rgba(167, 139, 250, 0.52) !important;
+    color: #ffffff !important;
+    box-shadow: 0 16px 34px -10px rgba(109, 40, 217, 0.45) !important;
+}
+
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-violet:hover,
+.v35-kpi-card.v35-kpi-violet:hover {
+    border-color: rgba(196, 181, 253, 0.88) !important;
+    box-shadow: 0 22px 42px -10px rgba(109, 40, 217, 0.55) !important;
+}
+
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-featured .v35-kpi-label,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-sapphire .v35-kpi-label,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-amber .v35-kpi-label,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-violet .v35-kpi-label,
+.v35-kpi-card.v35-kpi-featured .v35-kpi-label,
+.v35-kpi-card.v35-kpi-sapphire .v35-kpi-label,
+.v35-kpi-card.v35-kpi-amber .v35-kpi-label,
+.v35-kpi-card.v35-kpi-violet .v35-kpi-label {
+    color: rgba(255, 255, 255, 0.94) !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.16) !important;
+}
+
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-featured .v35-kpi-value,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-featured .v35-kpi-value .counter-val,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-sapphire .v35-kpi-value,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-sapphire .v35-kpi-value .counter-val,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-amber .v35-kpi-value,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-amber .v35-kpi-value .counter-val,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-violet .v35-kpi-value,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-violet .v35-kpi-value .counter-val,
+.v35-kpi-card.v35-kpi-featured .v35-kpi-value,
+.v35-kpi-card.v35-kpi-sapphire .v35-kpi-value,
+.v35-kpi-card.v35-kpi-amber .v35-kpi-value,
+.v35-kpi-card.v35-kpi-violet .v35-kpi-value {
+    color: #ffffff !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22) !important;
+}
+
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-sapphire .v35-kpi-unit,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-violet .v35-kpi-unit {
+    color: rgba(255, 255, 255, 0.86) !important;
+}
+
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-featured .v35-kpi-sub,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-sapphire .v35-kpi-sub,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-amber .v35-kpi-sub,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-violet .v35-kpi-sub,
+.v35-kpi-card.v35-kpi-featured .v35-kpi-sub,
+.v35-kpi-card.v35-kpi-sapphire .v35-kpi-sub,
+.v35-kpi-card.v35-kpi-amber .v35-kpi-sub,
+.v35-kpi-card.v35-kpi-violet .v35-kpi-sub {
+    color: rgba(255, 255, 255, 0.94) !important;
+}
+
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-sapphire .v35-kpi-sub i,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-amber .v35-kpi-sub i,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-violet .v35-kpi-sub .v35-safe-stock {
+    color: #ffffff !important;
+}
+
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-featured .v35-kpi-icon,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-sapphire .v35-kpi-icon,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-amber .v35-kpi-icon,
+body.v35-emerald-theme .card.v35-kpi-card.v35-kpi-violet .v35-kpi-icon,
+.v35-kpi-card.v35-kpi-featured .v35-kpi-icon,
+.v35-kpi-card.v35-kpi-sapphire .v35-kpi-icon,
+.v35-kpi-card.v35-kpi-amber .v35-kpi-icon,
+.v35-kpi-card.v35-kpi-violet .v35-kpi-icon {
+    background: rgba(255, 255, 255, 0.20) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.34) !important;
+    box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.22) !important;
+}
+
+.v35-kpi-sapphire .v35-mini-progress {
+    background: rgba(255, 255, 255, 0.24) !important;
+}
+
+.v35-kpi-sapphire .v35-mini-progress-bar {
+    background: linear-gradient(90deg, #e0f2fe 0%, #ffffff 100%) !important;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+}
+
+.v35-kpi-orb {
+    position: absolute;
+    top: -36px;
+    right: -36px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.v35-kpi-featured .v35-kpi-orb,
+.v35-kpi-sapphire .v35-kpi-orb,
+.v35-kpi-amber .v35-kpi-orb,
+.v35-kpi-violet .v35-kpi-orb {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, transparent 70%);
+}
+
+.v35-kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    color: #059669;
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 1px solid rgba(16, 185, 129, 0.24);
+    box-shadow: 0 6px 14px -4px rgba(5, 150, 105, 0.18);
+    flex-shrink: 0;
+    transition: transform 0.3s var(--v35-ease);
+}
+
+.v35-kpi-card:hover .v35-kpi-icon {
+    transform: scale(1.08) rotate(-4deg);
+}
+
+.v35-kpi-label {
+    font-size: 0.74rem !important;
+    letter-spacing: 0.75px;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    color: #047857 !important;
+    text-shadow: none !important;
+}
+
+.v35-kpi-value {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: clamp(1.38rem, 1.9vw, 1.72rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.2;
+    margin: 0.45rem 0;
+    letter-spacing: -0.03em;
+    color: #064e3b !important;
+    text-shadow: none !important;
+}
+
+.v35-kpi-value .counter-val {
+    color: inherit !important;
+    text-shadow: none !important;
+}
+
+.v35-kpi-sub {
+    font-size: 0.8rem !important;
+    color: #475569 !important;
+    font-weight: 600 !important;
+    text-shadow: none !important;
+}
+
+.v35-mini-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14);
+    overflow: hidden;
+    margin-top: 0.65rem;
+}
+
+.v35-mini-progress-bar {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #059669 0%, #34d399 100%);
+    transition: width 0.8s var(--v35-ease);
+}
+
+/* ── Order Status Glass Tiles (5 Distinct Semantic Palette Variants) ── */
+.v35-status-tile {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.92) !important;
+    border: 1.5px solid rgba(16, 185, 129, 0.16) !important;
+    border-radius: 18px !important;
+    padding: 1.15rem 0.9rem !important;
+    box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.08) !important;
+    transition: transform 0.28s var(--v35-ease), box-shadow 0.28s var(--v35-ease), border-color 0.28s var(--v35-ease);
+}
+
+.v35-status-tile::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: 18px 18px 0 0;
+    background: linear-gradient(90deg, #059669, #34d399);
+}
+
+.v35-status-tile:hover {
+    transform: translateY(-5px);
+}
+
+.v35-status-tile .v35-status-count {
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 0.3rem;
+}
+
+.v35-status-tile .v35-status-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+/* 1. Chờ xác nhận — Amber Gold Glass */
+.v35-status-tile.v35-status-pending {
+    background: linear-gradient(155deg, #fffbeb 0%, #fef3c7 100%) !important;
+    border-color: rgba(245, 158, 11, 0.42) !important;
+    box-shadow: 0 8px 20px -8px rgba(217, 119, 6, 0.24) !important;
+}
+.v35-status-tile.v35-status-pending::before {
+    background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+}
+.v35-status-tile.v35-status-pending:hover {
+    border-color: #f59e0b !important;
+    box-shadow: 0 16px 28px -8px rgba(217, 119, 6, 0.34) !important;
+}
+.v35-status-tile.v35-status-pending .v35-status-count,
+.v35-status-tile.v35-status-pending .v35-status-label {
+    color: #b45309 !important;
+}
+
+/* 2. Đang xử lý — Sky Cyan Glass */
+.v35-status-tile.v35-status-processing {
+    background: linear-gradient(155deg, #f0f9ff 0%, #e0f2fe 100%) !important;
+    border-color: rgba(14, 165, 233, 0.42) !important;
+    box-shadow: 0 8px 20px -8px rgba(2, 132, 199, 0.24) !important;
+}
+.v35-status-tile.v35-status-processing::before {
+    background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%);
+}
+.v35-status-tile.v35-status-processing:hover {
+    border-color: #0ea5e9 !important;
+    box-shadow: 0 16px 28px -8px rgba(2, 132, 199, 0.34) !important;
+}
+.v35-status-tile.v35-status-processing .v35-status-count,
+.v35-status-tile.v35-status-processing .v35-status-label {
+    color: #0369a1 !important;
+}
+
+/* 3. Đang giao hàng — Indigo Logistics Glass */
+.v35-status-tile.v35-status-shipping {
+    background: linear-gradient(155deg, #eef2ff 0%, #e0e7ff 100%) !important;
+    border-color: rgba(99, 102, 241, 0.42) !important;
+    box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.24) !important;
+}
+.v35-status-tile.v35-status-shipping::before {
+    background: linear-gradient(90deg, #818cf8 0%, #4f46e5 100%);
+}
+.v35-status-tile.v35-status-shipping:hover {
+    border-color: #6366f1 !important;
+    box-shadow: 0 16px 28px -8px rgba(79, 70, 229, 0.34) !important;
+}
+.v35-status-tile.v35-status-shipping .v35-status-count,
+.v35-status-tile.v35-status-shipping .v35-status-label {
+    color: #4338ca !important;
+}
+
+/* 4. Hoàn thành — Emerald Mint Glass */
+.v35-status-tile.v35-status-completed {
+    background: linear-gradient(155deg, #ecfdf5 0%, #d1fae5 100%) !important;
+    border-color: rgba(16, 185, 129, 0.45) !important;
+    box-shadow: 0 8px 20px -8px rgba(5, 150, 105, 0.26) !important;
+}
+.v35-status-tile.v35-status-completed::before {
+    background: linear-gradient(90deg, #34d399 0%, #059669 100%);
+}
+.v35-status-tile.v35-status-completed:hover {
+    border-color: #10b981 !important;
+    box-shadow: 0 16px 28px -8px rgba(5, 150, 105, 0.36) !important;
+}
+.v35-status-tile.v35-status-completed .v35-status-count,
+.v35-status-tile.v35-status-completed .v35-status-label {
+    color: #047857 !important;
+}
+
+/* 5. Đã hủy — Ruby Rose Glass */
+.v35-status-tile.v35-status-cancelled {
+    background: linear-gradient(155deg, #fff1f2 0%, #ffe4e6 100%) !important;
+    border-color: rgba(244, 63, 94, 0.42) !important;
+    box-shadow: 0 8px 20px -8px rgba(225, 29, 72, 0.24) !important;
+}
+.v35-status-tile.v35-status-cancelled::before {
+    background: linear-gradient(90deg, #fb7185 0%, #e11d48 100%);
+}
+.v35-status-tile.v35-status-cancelled:hover {
+    border-color: #f43f5e !important;
+    box-shadow: 0 16px 28px -8px rgba(225, 29, 72, 0.34) !important;
+}
+.v35-status-tile.v35-status-cancelled .v35-status-count,
+.v35-status-tile.v35-status-cancelled .v35-status-label {
+    color: #be123c !important;
+}
+
+/* ── Interactive Chart Mode Toggle Pills ── */
+.v35-chart-switcher {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(236, 253, 245, 0.95);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    gap: 2px;
+}
+
+.v35-chart-tab {
+    border: none;
+    background: transparent;
+    color: #065f46;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.3rem 0.78rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.22s var(--v35-ease);
+}
+
+.v35-chart-tab:hover {
+    background: rgba(16, 185, 129, 0.12);
+}
+
+.v35-chart-tab.active {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 10px -2px rgba(5, 150, 105, 0.38);
+}
+
+/* ── Modern Glass Tables ── */
+body.v35-emerald-theme .table.v35-table thead th,
+.v35-table th {
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    color: #065f46 !important;
+    background: linear-gradient(180deg, #ecfdf5 0%, #e6f9f0 100%) !important;
+    border-bottom: 1.5px solid rgba(16, 185, 129, 0.22) !important;
+    padding: 0.9rem 1.2rem !important;
+}
+
+.v35-table td {
+    padding: 0.92rem 1.2rem;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(16, 185, 129, 0.08);
+    color: #1e293b;
+}
+
+.v35-table tbody tr {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.v35-table tbody tr:hover {
+    background-color: rgba(236, 253, 245, 0.65);
+}
+
+/* ── Customer & User Quick Panel V35 ── */
+.v35-user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #059669 0%, #34d399 100%);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.84rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px -3px rgba(5, 150, 105, 0.35);
+}
+
+.v35-search-input {
+    border-radius: 999px !important;
+    border: 1px solid rgba(16, 185, 129, 0.24) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    padding: 0.38rem 0.95rem 0.38rem 2.1rem !important;
+    font-size: 0.8rem !important;
+    color: #0f172a !important;
+    min-width: 210px;
+    transition: all 0.2s ease;
+}
+
+.v35-search-input:focus {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16) !important;
+    outline: none;
+}
+
+.v35-soft-pill-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(236, 253, 245, 0.72) 100%);
+    border: 1px solid rgba(16, 185, 129, 0.18);
+    border-radius: 18px;
+    padding: 1.15rem 1.25rem;
+    transition: all 0.28s var(--v35-ease);
+}
+
+.v35-soft-pill-card:hover {
+    border-color: rgba(16, 185, 129, 0.42);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px -8px rgba(5, 150, 105, 0.16);
+}
+
+/* ── Responsive Polish ── */
+@media (max-width: 991.98px) {
+    .v35-hero-banner {
+        padding: 1.25rem !important;
+    }
+    .v35-search-input {
+        min-width: 160px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .v35-date-input {
+        min-width: 130px !important;
+        width: 100%;
+    }
+    .v35-kpi-value {
+        font-size: 1.3rem !important;
+    }
+}

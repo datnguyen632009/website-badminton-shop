@@ -1,0 +1,366 @@
+/* ============================================================================
+ * SMASH BADMINTON 2026 — ADDITIVE UX POLISH, HEADLIGHT GLOW & ACCESSIBILITY
+ * Safe additive layer: preserves 100% of V1 Light & V2 Dark layout rules.
+ * ============================================================================ */
+
+:root {
+    --ux-accent-light: #10b981;
+    --ux-accent-dark: #22d3ee;
+    --ux-spot-color: rgba(16, 185, 129, 0.14);
+    --ux-radius-card: 20px;
+    --ux-radius-pill: 9999px;
+    --ux-shadow-elevated: 0 18px 40px -14px rgba(15, 23, 42, 0.12);
+    --ux-shadow-hover: 0 24px 48px -12px rgba(16, 185, 129, 0.18);
+    --ux-ring-focus: 0 0 0 3.5px rgba(16, 185, 129, 0.18);
+    --ux-scroll-track: rgba(148, 163, 184, 0.12);
+    --ux-scroll-thumb: rgba(100, 116, 139, 0.35);
+}
+
+[data-theme="dark"],
+.cyber-body,
+.cyber-admin-mode {
+    --ux-spot-color: rgba(34, 211, 238, 0.16);
+    --ux-shadow-elevated: 0 20px 45px -14px rgba(2, 6, 23, 0.65);
+    --ux-shadow-hover: 0 24px 50px -12px rgba(34, 211, 238, 0.2);
+    --ux-ring-focus: 0 0 0 3.5px rgba(34, 211, 238, 0.2);
+    --ux-scroll-track: rgba(15, 23, 42, 0.55);
+    --ux-scroll-thumb: rgba(148, 163, 184, 0.32);
+}
+
+/* 0. Smooth Scrollbar & Tabular Financial Precision */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ux-scroll-thumb) var(--ux-scroll-track);
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--ux-scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--ux-scroll-thumb);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(16, 185, 129, 0.55);
+}
+
+.font-mono,
+.font-monospace,
+.kpi-value,
+.stat-value,
+.product-price,
+[id*="Subtotal"],
+[id*="GrandTotal"],
+[id*="DiscountAmount"] {
+    font-variant-numeric: tabular-nums;
+}
+
+/* 0b. Universal Tactile Buttons, Inputs & Modals */
+.btn {
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.982);
+}
+
+.form-control,
+.form-select {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: var(--ux-ring-focus);
+}
+
+.modal-backdrop.show {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-content {
+    border-radius: var(--ux-radius-card);
+    box-shadow: var(--ux-shadow-elevated);
+}
+
+.table > tbody > tr {
+    transition: background-color 0.18s ease;
+}
+
+.badge {
+    letter-spacing: 0.015em;
+}
+
+/* 1. Keyboard Focus-Visible Accessibility */
+:where(a, button, input, select, textarea, .btn, [tabindex]):focus-visible {
+    outline: 2px solid var(--ux-accent-light);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+[data-theme="dark"] :where(a, button, input, select, textarea, .btn, [tabindex]):focus-visible,
+.cyber-body :where(a, button, input, select, textarea, .btn, [tabindex]):focus-visible,
+.cyber-admin-mode :where(a, button, input, select, textarea, .btn, [tabindex]):focus-visible {
+    outline-color: var(--ux-accent-dark);
+}
+
+/* 2. Headlight Studio Spotlight Aura on Interactive Cards */
+.product-card-custom,
+.luxury-product-card,
+.bento-card,
+.ux-spotlight-card {
+    position: relative;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .product-card-custom::after,
+    .luxury-product-card::after,
+    .bento-card::after,
+    .ux-spotlight-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(
+            320px circle at var(--ux-spot-x, 50%) var(--ux-spot-y, 50%),
+            var(--ux-spot-color),
+            transparent 68%
+        );
+        transition: opacity 0.3s ease;
+        z-index: 1;
+    }
+
+    .product-card-custom:hover::after,
+    .luxury-product-card:hover::after,
+    .bento-card:hover::after,
+    .ux-spotlight-card:hover::after {
+        opacity: 1;
+    }
+}
+
+/* 3. Navbar Glassmorphism Elevation on Scroll */
+nav.navbar.ux-nav-scrolled,
+header.ux-nav-scrolled {
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.22);
+}
+
+/* 4. Cart Badge Pop Feedback */
+@keyframes uxBadgePop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.32); }
+    100% { transform: scale(1); }
+}
+
+.ux-badge-pop {
+    animation: uxBadgePop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 5. Lazy Image Shimmer Skeleton */
+@keyframes uxImgShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+img.ux-img-loading {
+    background: linear-gradient(90deg, rgba(148, 163, 184, 0.12) 25%, rgba(148, 163, 184, 0.25) 50%, rgba(148, 163, 184, 0.12) 75%);
+    background-size: 200% 100%;
+    animation: uxImgShimmer 1.35s infinite linear;
+}
+
+/* 6. Product Detail 360° Toggle & Stage */
+.btn-360-toggle {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 9999px;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    background: rgba(15, 23, 42, 0.84);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-360-toggle:hover {
+    transform: translateY(-2px);
+    background: #059669;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+}
+
+.btn-360-toggle.active {
+    background: #10b981;
+    border-color: #34d399;
+}
+
+.product-360-stage-host {
+    width: 100%;
+    min-height: 340px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+}
+
+.product-360-stage-host.active {
+    display: flex;
+}
+
+/* 7. Storefront Cards, Pagination & Admin KPI Polish */
+.product-card-custom:hover,
+.luxury-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ux-shadow-hover);
+}
+
+.pagination .page-link {
+    border-radius: 10px !important;
+    margin: 0 3px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.cyber-admin-mode .mini-stat-card,
+.admin-stat-card {
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+}
+
+.cyber-admin-mode .mini-stat-card:hover,
+.admin-stat-card:hover {
+    transform: translateY(-3px);
+}
+
+/* 8. High-Contrast Crystal Text & Anti-Overlay Guarantee (V1 Light & V2 Dark) */
+.cyber-body .card-header-custom,
+.cyber-body .modal-content .modal-header {
+    color: #f8fafc;
+}
+
+.cyber-body .alert-success {
+    background-color: rgba(6, 78, 59, 0.85) !important;
+    border-color: rgba(16, 185, 129, 0.5) !important;
+    color: #ecfdf5 !important;
+}
+
+.cyber-body .alert-warning {
+    background-color: rgba(120, 53, 15, 0.82) !important;
+    border-color: rgba(245, 158, 11, 0.55) !important;
+    color: #fef3c7 !important;
+}
+
+.cyber-body .alert-danger {
+    background-color: rgba(127, 29, 29, 0.85) !important;
+    border-color: rgba(248, 113, 113, 0.55) !important;
+    color: #fee2e2 !important;
+}
+
+.cyber-body .alert-info {
+    background-color: rgba(12, 74, 110, 0.85) !important;
+    border-color: rgba(56, 189, 248, 0.5) !important;
+    color: #e0f2fe !important;
+}
+
+/* 9. Floating Scroll-to-Top Button (Left bottom to avoid AI Copilot overlap) */
+.ux-scroll-top-btn {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 9990;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    background: rgba(15, 23, 42, 0.88);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 25px -5px rgba(2, 6, 23, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background-color 0.2s ease;
+}
+
+.ux-scroll-top-btn.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.ux-scroll-top-btn:hover {
+    background: #059669;
+    border-color: #34d399;
+    transform: translateY(-2px);
+}
+
+@media print {
+    .ux-scroll-top-btn { display: none !important; }
+}
+
+/* Hide legacy right-side green back-to-top buttons so only left black button shows */
+html body #btt-btn,
+html body #btt-btn.show,
+html body #vipBackToTopBtn,
+html body #smashScrollProgressBtn,
+html body .scroll-progress-btn,
+html body .scroll-progress-wrap {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* 10. 60fps Smooth Scroll, Zero Tap Delay & Off-screen Layout Containment */
+a,
+button,
+.btn,
+input,
+select,
+label {
+    touch-action: manipulation;
+}
+
+.product-item-col,
+.product-card-wrap,
+.order-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 340px;
+}
+
+.product-card-custom,
+.luxury-product-card,
+.bento-card {
+    contain: layout style;
+}
+
+/* 11. Reduced Motion Accessibility Guarantee */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,448 @@
+{
+  "b1_sql_part1": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b1_sql_part1_p01.png",
+      "filename": "b1_sql_part1_p01.png",
+      "start_line": 12,
+      "end_line": 134,
+      "caption_suffix": "database.sql (Dòng 12-134 - Phần 1/4)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b1_sql_part1_p02.png",
+      "filename": "b1_sql_part1_p02.png",
+      "start_line": 135,
+      "end_line": 190,
+      "caption_suffix": "database.sql (Dòng 135-190 - Phần 2/4)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b1_sql_part1_p03.png",
+      "filename": "b1_sql_part1_p03.png",
+      "start_line": 191,
+      "end_line": 238,
+      "caption_suffix": "database.sql (Dòng 191-238 - Phần 3/4)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b1_sql_part1_p04.png",
+      "filename": "b1_sql_part1_p04.png",
+      "start_line": 239,
+      "end_line": 253,
+      "caption_suffix": "database.sql (Dòng 239-253 - Phần 4/4)"
+    }
+  ],
+  "b1_sql_part2": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b1_sql_part2_p01.png",
+      "filename": "b1_sql_part2_p01.png",
+      "start_line": 345,
+      "end_line": 394,
+      "caption_suffix": "database.sql (Dòng 345-394 - Phần 1/3)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b1_sql_part2_p02.png",
+      "filename": "b1_sql_part2_p02.png",
+      "start_line": 395,
+      "end_line": 452,
+      "caption_suffix": "database.sql (Dòng 395-452 - Phần 2/3)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b1_sql_part2_p03.png",
+      "filename": "b1_sql_part2_p03.png",
+      "start_line": 453,
+      "end_line": 514,
+      "caption_suffix": "database.sql (Dòng 453-514 - Phần 3/3)"
+    }
+  ],
+  "b1_sql_part3": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b1_sql_part3_p01.png",
+      "filename": "b1_sql_part3_p01.png",
+      "start_line": 614,
+      "end_line": 708,
+      "caption_suffix": "database.sql (Dòng 614-708 - Phần 1/4)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b1_sql_part3_p02.png",
+      "filename": "b1_sql_part3_p02.png",
+      "start_line": 709,
+      "end_line": 790,
+      "caption_suffix": "database.sql (Dòng 709-790 - Phần 2/4)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b1_sql_part3_p03.png",
+      "filename": "b1_sql_part3_p03.png",
+      "start_line": 791,
+      "end_line": 835,
+      "caption_suffix": "database.sql (Dòng 791-835 - Phần 3/4)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b1_sql_part3_p04.png",
+      "filename": "b1_sql_part3_p04.png",
+      "start_line": 836,
+      "end_line": 839,
+      "caption_suffix": "database.sql (Dòng 836-839 - Phần 4/4)"
+    }
+  ],
+  "b2_danhmuc": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_danhmuc_p01.png",
+      "filename": "b2_danhmuc_p01.png",
+      "start_line": 1,
+      "end_line": 22,
+      "caption_suffix": "DanhMuc.java (Dòng 1-22)"
+    }
+  ],
+  "b2_sanpham": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_sanpham_p01.png",
+      "filename": "b2_sanpham_p01.png",
+      "start_line": 1,
+      "end_line": 49,
+      "caption_suffix": "SanPham.java (Dòng 1-49 - Phần 1/2)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_sanpham_p02.png",
+      "filename": "b2_sanpham_p02.png",
+      "start_line": 50,
+      "end_line": 93,
+      "caption_suffix": "SanPham.java (Dòng 50-93 - Phần 2/2)"
+    }
+  ],
+  "b2_nguoidung": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_nguoidung_p01.png",
+      "filename": "b2_nguoidung_p01.png",
+      "start_line": 1,
+      "end_line": 53,
+      "caption_suffix": "NguoiDung.java (Dòng 1-53 - Phần 1/4)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_nguoidung_p02.png",
+      "filename": "b2_nguoidung_p02.png",
+      "start_line": 54,
+      "end_line": 107,
+      "caption_suffix": "NguoiDung.java (Dòng 54-107 - Phần 2/4)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_nguoidung_p03.png",
+      "filename": "b2_nguoidung_p03.png",
+      "start_line": 108,
+      "end_line": 161,
+      "caption_suffix": "NguoiDung.java (Dòng 108-161 - Phần 3/4)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_nguoidung_p04.png",
+      "filename": "b2_nguoidung_p04.png",
+      "start_line": 162,
+      "end_line": 212,
+      "caption_suffix": "NguoiDung.java (Dòng 162-212 - Phần 4/4)"
+    }
+  ],
+  "b2_donhang": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_donhang_p01.png",
+      "filename": "b2_donhang_p01.png",
+      "start_line": 1,
+      "end_line": 46,
+      "caption_suffix": "DonHang.java (Dòng 1-46 - Phần 1/2)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_donhang_p02.png",
+      "filename": "b2_donhang_p02.png",
+      "start_line": 47,
+      "end_line": 75,
+      "caption_suffix": "DonHang.java (Dòng 47-75 - Phần 2/2)"
+    }
+  ],
+  "b2_chitietdonhang": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_chitietdonhang_p01.png",
+      "filename": "b2_chitietdonhang_p01.png",
+      "start_line": 1,
+      "end_line": 52,
+      "caption_suffix": "ChiTietDonHang.java (Dòng 1-52 - Phần 1/3)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_chitietdonhang_p02.png",
+      "filename": "b2_chitietdonhang_p02.png",
+      "start_line": 53,
+      "end_line": 102,
+      "caption_suffix": "ChiTietDonHang.java (Dòng 53-102 - Phần 2/3)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_chitietdonhang_p03.png",
+      "filename": "b2_chitietdonhang_p03.png",
+      "start_line": 103,
+      "end_line": 109,
+      "caption_suffix": "ChiTietDonHang.java (Dòng 103-109 - Phần 3/3)"
+    }
+  ],
+  "b2_giohang": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_giohang_p01.png",
+      "filename": "b2_giohang_p01.png",
+      "start_line": 1,
+      "end_line": 20,
+      "caption_suffix": "GioHang.java (Dòng 1-20)"
+    }
+  ],
+  "b2_chitietgiohang": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_chitietgiohang_p01.png",
+      "filename": "b2_chitietgiohang_p01.png",
+      "start_line": 1,
+      "end_line": 22,
+      "caption_suffix": "ChiTietGioHang.java (Dòng 1-22)"
+    }
+  ],
+  "b2_thanhtoan": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_thanhtoan_p01.png",
+      "filename": "b2_thanhtoan_p01.png",
+      "start_line": 1,
+      "end_line": 56,
+      "caption_suffix": "ThanhToan.java (Dòng 1-56 - Phần 1/2)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_thanhtoan_p02.png",
+      "filename": "b2_thanhtoan_p02.png",
+      "start_line": 57,
+      "end_line": 59,
+      "caption_suffix": "ThanhToan.java (Dòng 57-59 - Phần 2/2)"
+    }
+  ],
+  "b2_magiamgia": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_magiamgia_p01.png",
+      "filename": "b2_magiamgia_p01.png",
+      "start_line": 1,
+      "end_line": 47,
+      "caption_suffix": "MaGiamGia.java (Dòng 1-47 - Phần 1/3)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_magiamgia_p02.png",
+      "filename": "b2_magiamgia_p02.png",
+      "start_line": 48,
+      "end_line": 96,
+      "caption_suffix": "MaGiamGia.java (Dòng 48-96 - Phần 2/3)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b2_magiamgia_p03.png",
+      "filename": "b2_magiamgia_p03.png",
+      "start_line": 97,
+      "end_line": 97,
+      "caption_suffix": "MaGiamGia.java (Dòng 97-97 - Phần 3/3)"
+    }
+  ],
+  "b3_dbconnection": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b3_dbconnection_p01.png",
+      "filename": "b3_dbconnection_p01.png",
+      "start_line": 1,
+      "end_line": 53,
+      "caption_suffix": "DBConnection.java (Dòng 1-53 - Phần 1/4)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b3_dbconnection_p02.png",
+      "filename": "b3_dbconnection_p02.png",
+      "start_line": 54,
+      "end_line": 105,
+      "caption_suffix": "DBConnection.java (Dòng 54-105 - Phần 2/4)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b3_dbconnection_p03.png",
+      "filename": "b3_dbconnection_p03.png",
+      "start_line": 106,
+      "end_line": 158,
+      "caption_suffix": "DBConnection.java (Dòng 106-158 - Phần 3/4)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b3_dbconnection_p04.png",
+      "filename": "b3_dbconnection_p04.png",
+      "start_line": 159,
+      "end_line": 164,
+      "caption_suffix": "DBConnection.java (Dòng 159-164 - Phần 4/4)"
+    }
+  ],
+  "b3_poollistener": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b3_poollistener_p01.png",
+      "filename": "b3_poollistener_p01.png",
+      "start_line": 1,
+      "end_line": 50,
+      "caption_suffix": "DBConnectionPoolListener.java (Dòng 1-50)"
+    }
+  ],
+  "b3_categorydao": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b3_categorydao_p01.png",
+      "filename": "b3_categorydao_p01.png",
+      "start_line": 1,
+      "end_line": 52,
+      "caption_suffix": "CategoryDAO.java (Dòng 1-52 - Phần 1/2)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b3_categorydao_p02.png",
+      "filename": "b3_categorydao_p02.png",
+      "start_line": 53,
+      "end_line": 99,
+      "caption_suffix": "CategoryDAO.java (Dòng 53-99 - Phần 2/2)"
+    }
+  ],
+  "b4_productdao": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_productdao_p01.png",
+      "filename": "b4_productdao_p01.png",
+      "start_line": 70,
+      "end_line": 115,
+      "caption_suffix": "ProductDAO.java (Dòng 70-115 - Phần 1/4)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_productdao_p02.png",
+      "filename": "b4_productdao_p02.png",
+      "start_line": 116,
+      "end_line": 229,
+      "caption_suffix": "ProductDAO.java (Dòng 116-229 - Phần 2/4)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_productdao_p03.png",
+      "filename": "b4_productdao_p03.png",
+      "start_line": 230,
+      "end_line": 416,
+      "caption_suffix": "ProductDAO.java (Dòng 230-416 - Phần 3/4)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_productdao_p04.png",
+      "filename": "b4_productdao_p04.png",
+      "start_line": 417,
+      "end_line": 455,
+      "caption_suffix": "ProductDAO.java (Dòng 417-455 - Phần 4/4)"
+    }
+  ],
+  "b4_userdao": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_userdao_p01.png",
+      "filename": "b4_userdao_p01.png",
+      "start_line": 466,
+      "end_line": 515,
+      "caption_suffix": "UserDAO.java (Dòng 466-515 - Phần 1/7)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_userdao_p02.png",
+      "filename": "b4_userdao_p02.png",
+      "start_line": 516,
+      "end_line": 914,
+      "caption_suffix": "UserDAO.java (Dòng 516-914 - Phần 2/7)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_userdao_p03.png",
+      "filename": "b4_userdao_p03.png",
+      "start_line": 915,
+      "end_line": 975,
+      "caption_suffix": "UserDAO.java (Dòng 915-975 - Phần 3/7)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_userdao_p04.png",
+      "filename": "b4_userdao_p04.png",
+      "start_line": 976,
+      "end_line": 1025,
+      "caption_suffix": "UserDAO.java (Dòng 976-1025 - Phần 4/7)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_userdao_p05.png",
+      "filename": "b4_userdao_p05.png",
+      "start_line": 1026,
+      "end_line": 1210,
+      "caption_suffix": "UserDAO.java (Dòng 1026-1210 - Phần 5/7)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_userdao_p06.png",
+      "filename": "b4_userdao_p06.png",
+      "start_line": 1211,
+      "end_line": 1312,
+      "caption_suffix": "UserDAO.java (Dòng 1211-1312 - Phần 6/7)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_userdao_p07.png",
+      "filename": "b4_userdao_p07.png",
+      "start_line": 1313,
+      "end_line": 1440,
+      "caption_suffix": "UserDAO.java (Dòng 1313-1440 - Phần 7/7)"
+    }
+  ],
+  "b4_orderdao": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_orderdao_p01.png",
+      "filename": "b4_orderdao_p01.png",
+      "start_line": 20,
+      "end_line": 68,
+      "caption_suffix": "OrderDAO.java (Dòng 20-68 - Phần 1/5)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_orderdao_p02.png",
+      "filename": "b4_orderdao_p02.png",
+      "start_line": 69,
+      "end_line": 123,
+      "caption_suffix": "OrderDAO.java (Dòng 69-123 - Phần 2/5)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_orderdao_p03.png",
+      "filename": "b4_orderdao_p03.png",
+      "start_line": 124,
+      "end_line": 170,
+      "caption_suffix": "OrderDAO.java (Dòng 124-170 - Phần 3/5)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_orderdao_p04.png",
+      "filename": "b4_orderdao_p04.png",
+      "start_line": 171,
+      "end_line": 369,
+      "caption_suffix": "OrderDAO.java (Dòng 171-369 - Phần 4/5)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_orderdao_p05.png",
+      "filename": "b4_orderdao_p05.png",
+      "start_line": 370,
+      "end_line": 450,
+      "caption_suffix": "OrderDAO.java (Dòng 370-450 - Phần 5/5)"
+    }
+  ],
+  "b4_cartdao": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_cartdao_p01.png",
+      "filename": "b4_cartdao_p01.png",
+      "start_line": 1,
+      "end_line": 50,
+      "caption_suffix": "CartDAO.java (Dòng 1-50 - Phần 1/2)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_cartdao_p02.png",
+      "filename": "b4_cartdao_p02.png",
+      "start_line": 51,
+      "end_line": 76,
+      "caption_suffix": "CartDAO.java (Dòng 51-76 - Phần 2/2)"
+    }
+  ],
+  "b4_thanhtoandao": [
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_thanhtoandao_p01.png",
+      "filename": "b4_thanhtoandao_p01.png",
+      "start_line": 20,
+      "end_line": 131,
+      "caption_suffix": "ThanhToanDAO.java (Dòng 20-131 - Phần 1/3)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_thanhtoandao_p02.png",
+      "filename": "b4_thanhtoandao_p02.png",
+      "start_line": 132,
+      "end_line": 179,
+      "caption_suffix": "ThanhToanDAO.java (Dòng 132-179 - Phần 2/3)"
+    },
+    {
+      "path": "D:\\website badminton\\docs\\LAB3\\codesnaps\\b4_thanhtoandao_p03.png",
+      "filename": "b4_thanhtoandao_p03.png",
+      "start_line": 180,
+      "end_line": 224,
+      "caption_suffix": "ThanhToanDAO.java (Dòng 180-224 - Phần 3/3)"
+    }
+  ]
+}
