@@ -46,7 +46,8 @@ public class ExtentReportListener implements TestExecutionListener {
     @Override
     public void executionStarted(TestIdentifier testIdentifier) {
         if (extent != null && testIdentifier.isTest()) {
-            ExtentTest test = extent.createTest(testIdentifier.getDisplayName());
+            String safeName = escapeHtml(testIdentifier.getDisplayName());
+            ExtentTest test = extent.createTest(safeName);
             testIdentifier.getTags().forEach(tag -> test.assignCategory(tag.getName()));
             activeTests.put(testIdentifier.getUniqueId(), test);
         }
@@ -77,9 +78,18 @@ public class ExtentReportListener implements TestExecutionListener {
     @Override
     public void executionSkipped(TestIdentifier testIdentifier, String reason) {
         if (extent != null && testIdentifier.isTest()) {
-            ExtentTest test = extent.createTest(testIdentifier.getDisplayName());
-            test.skip(reason != null && !reason.isEmpty() ? reason : "Skipped");
+            ExtentTest test = extent.createTest(escapeHtml(testIdentifier.getDisplayName()));
+            test.skip(reason != null && !reason.isEmpty() ? escapeHtml(reason) : "Skipped");
         }
+    }
+
+    private static String escapeHtml(String text) {
+        if (text == null) {
+            return "";
+        }
+        return text.replace("&", "&amp;")
+                   .replace("<", "&lt;")
+                   .replace(">", "&gt;");
     }
 
     @Override
